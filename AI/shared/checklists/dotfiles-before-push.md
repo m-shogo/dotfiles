@@ -30,7 +30,15 @@ git status --short
 
 Confirm there are no unexpected files.
 
-## 4. Run secret scan
+## 4. Update README managed file list
+
+```bash
+./scripts/update-readme-managed-files.sh
+```
+
+Run this after adding, deleting, or moving managed files. It updates the generated managed-file list in `README.md`.
+
+## 5. Run secret scan
 
 ```bash
 gitleaks detect --source . --redact --no-git --no-banner
@@ -42,7 +50,7 @@ Expected:
 no leaks found
 ```
 
-## 5. Commit and push
+## 6. Commit and push
 
 ```bash
 git add .

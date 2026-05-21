@@ -22,6 +22,7 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - Check Homebrew before installing apps or developer tools.
 - Prefer `brew install` or `brew install --cask` when available.
 - After installing tools, update the Brewfile when appropriate and run `brew-check`.
+- When adding, deleting, or moving dotfiles-managed files, update the dotfiles README with `./scripts/update-readme-managed-files.sh` before commit.
 - If a manual install is unavoidable, document it in the Mac setup notes.
 - Do not install duplicate package managers, runtimes, or app variants without a clear reason.
 

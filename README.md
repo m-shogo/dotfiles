@@ -24,6 +24,49 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 - [commit安全確認チェックリスト](AI/shared/checklists/safe-to-commit.md)
 - [新しいMac復元playbook](AI/shared/playbooks/setup-new-mac-from-dotfiles.md)
 
+## 管理対象ファイル一覧
+
+<!-- managed-files:start -->
+
+以下は `scripts/update-readme-managed-files.sh` で自動更新されます。
+
+```text
+AI/README.md
+AI/archive/.keep
+AI/claude-code/README.md
+AI/codex/README.md
+AI/outputs/README.md
+AI/outputs/docs/.keep
+AI/outputs/exports/.keep
+AI/outputs/images/.keep
+AI/outputs/screenshots/.keep
+AI/shared/README.md
+AI/shared/ai-instructions/README.md
+AI/shared/ai-instructions/executable_sync-ai-instructions.sh
+AI/shared/ai-instructions/global-agent-rules.md
+AI/shared/checklists/README.md
+AI/shared/checklists/dotfiles-before-push.md
+AI/shared/checklists/safe-to-commit.md
+AI/shared/learning/README.md
+AI/shared/learning/lessons-learned.md
+AI/shared/playbooks/README.md
+AI/shared/playbooks/setup-new-mac-from-dotfiles.md
+AI/shared/prompts/.keep
+AI/shared/references/.keep
+AI/shared/setups/macbook-m5pro/2026-05-19-worklog.md
+AI/shared/setups/macbook-m5pro/Brewfile
+AI/shared/setups/macbook-m5pro/directory-structure.md
+AI/shared/setups/macbook-m5pro/homebrew-policy.md
+AI/shared/setups/macbook-m5pro/manual-installs.md
+AI/shared/setups/macbook-m5pro/setup-summary.md
+AI/shared/templates/.keep
+dot_claude/CLAUDE.md
+dot_codex/AGENTS.md
+```
+<!-- managed-files:end -->
+
+
+
 ## AIメモの使い分け
 
 ```text
@@ -107,6 +150,7 @@ brew-check
 ```bash
 chezmoi diff
 chezmoi cd
+./scripts/update-readme-managed-files.sh
 gitleaks detect --source . --redact --no-git --no-banner
 ```
 
@@ -153,8 +197,11 @@ chezmoiの管理repoへ移動します。このMacでは実体はここです。
 ```
 
 ```bash
+./scripts/update-readme-managed-files.sh
 gitleaks detect --source . --redact --no-git --no-banner
 ```
+
+`update-readme-managed-files.sh` は、dotfiles repo内の管理対象ファイル一覧をREADMEへ反映します。追加・削除・移動があったらcommit前に実行します。
 
 commit前に、dotfiles repoの中へ秘密情報が混ざっていないか検査します。`--redact` は検出時に値を伏せるための指定です。
 
