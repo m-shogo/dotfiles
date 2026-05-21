@@ -114,3 +114,96 @@ git push
 ```
 
 自動pushはまだ使いません。安全確認してから手動pushします。
+
+## chezmoi基本運用コマンドの意味
+
+```bash
+chezmoi diff
+```
+
+実際のホームディレクトリのファイルと、chezmoiで管理しているファイルの差分を確認します。変更を取り込む前・反映する前に必ず見ます。
+
+```bash
+chezmoi add <管理したいファイル>
+```
+
+ホームディレクトリ側のファイルをchezmoi管理に取り込みます。例:
+
+```bash
+chezmoi add ~/.zshrc
+chezmoi add ~/AI/shared/ai-instructions/global-agent-rules.md
+```
+
+秘密情報、認証ファイル、セッションログ、FTPエクスポート、`.env` は追加しません。
+
+```bash
+chezmoi cd
+```
+
+chezmoiの管理repoへ移動します。このMacでは実体はここです。
+
+```text
+~/.local/share/chezmoi
+```
+
+```bash
+gitleaks detect --source . --redact --no-git --no-banner
+```
+
+commit前に、dotfiles repoの中へ秘密情報が混ざっていないか検査します。`--redact` は検出時に値を伏せるための指定です。
+
+```bash
+git add .
+git commit -m "..."
+git push
+```
+
+secret scanと差分確認が終わったあと、dotfiles repoへcommitしてGitHubにpushします。自動pushは使わず、内容を確認してから手動pushします。
+
+## `~/AI` とdotfiles内の構造について
+
+`~/AI` の実体と、dotfiles repo内の `AI/` は完全に同じ中身である必要はありません。
+
+考え方:
+
+```text
+~/AI
+→ 実際にAI作業で使う場所。生成物や一時ファイルも入る。
+
+~/.local/share/chezmoi/AI
+→ 他のPCにも共有・復元したい安全な骨組みと設定だけを入れる場所。
+```
+
+共有するもの:
+
+```text
+README
+AIルール
+学習ログ
+playbooks/checklistsの骨組み
+Brewfile
+セットアップメモ
+```
+
+共有しないもの:
+
+```text
+outputs配下の生成物
+archiveの中身
+一時ファイル
+認証情報
+セッションログ
+FTP/FFFTP exports
+client data
+```
+
+空ディレクトリはGitに入らないため、復元したい空フォルダには `.keep` を置いています。
+
+```text
+AI/outputs/docs/.keep
+AI/outputs/images/.keep
+AI/shared/prompts/.keep
+AI/shared/references/.keep
+AI/shared/templates/.keep
+AI/archive/.keep
+```
