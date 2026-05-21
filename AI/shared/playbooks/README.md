@@ -1,5 +1,12 @@
 # Playbooks
 
-Reusable workflows that worked well across projects.
+複数プロジェクトで再利用できる作業手順です。
 
-Use playbooks for good procedures, not strict global rules.
+## Files
+
+- `when-to-create-files.md`: ファイルやディレクトリを作る前の判断手順。
+- `setup-new-mac-from-dotfiles.md`: dotfilesから新しいMacを復元する手順。
+
+## 使い方
+
+playbookは厳格なグローバルルールではなく、迷った時に使う良い手順として扱います。何度も効いた手順はplaybookに残し、強い事故防止だけをglobal rulesへ昇格候補にします。

@@ -20,6 +20,7 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 ## File Placement
 
 - Keep the Desktop as a temporary working surface; do not leave durable project files there.
+- Before creating meaningful files or directories, use `~/AI/shared/checklists/before-adding-files.md` when practical.
 - When working inside a Git repository, put project-owned generated files inside that repository, following its existing structure.
 - Use `~/AI/outputs` only for temporary, cross-project, or not-yet-owned generated artifacts.
 - Do not place repo-owned source files, assets, fixtures, docs, or screenshots in `~/AI/outputs` unless the user explicitly asks.
@@ -36,6 +37,7 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - When adding, deleting, or moving dotfiles-managed files, update the dotfiles README with `./scripts/update-readme-managed-files.sh` before commit.
 - If a manual install is unavoidable, document it in the Mac setup notes.
 - Do not install duplicate package managers, runtimes, or app variants without a clear reason.
+- Keep browser extensions minimal; prefer only trusted extensions with clearly needed permissions.
 
 ## Git and SSH
 

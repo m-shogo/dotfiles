@@ -45,12 +45,16 @@ AI/shared/ai-instructions/README.md
 AI/shared/ai-instructions/executable_sync-ai-instructions.sh
 AI/shared/ai-instructions/global-agent-rules.md
 AI/shared/checklists/README.md
+AI/shared/checklists/before-adding-files.md
 AI/shared/checklists/dotfiles-before-push.md
 AI/shared/checklists/safe-to-commit.md
+AI/shared/checklists/sensitive-files.md
 AI/shared/learning/README.md
+AI/shared/learning/decisions.md
 AI/shared/learning/lessons-learned.md
 AI/shared/playbooks/README.md
 AI/shared/playbooks/setup-new-mac-from-dotfiles.md
+AI/shared/playbooks/when-to-create-files.md
 AI/shared/prompts/.keep
 AI/shared/references/.keep
 AI/shared/setups/macbook-m5pro/2026-05-19-worklog.md
@@ -60,6 +64,9 @@ AI/shared/setups/macbook-m5pro/homebrew-policy.md
 AI/shared/setups/macbook-m5pro/manual-installs.md
 AI/shared/setups/macbook-m5pro/setup-summary.md
 AI/shared/templates/.keep
+Developer/README.md
+Developer/personal/README.md
+Developer/personal/_sandbox/README.md
 dot_claude/CLAUDE.md
 dot_codex/AGENTS.md
 ```

@@ -1,12 +1,11 @@
 # Learning
 
-This directory stores cross-project learnings for AI-assisted work.
-
-Use this area for observations that should make future AI sessions smarter without bloating global rules.
+AI作業を少しずつ賢くするための横断メモです。
 
 ## Files
 
-- `lessons-learned.md`: append-only log for mistakes, repeated friction, useful workflows, and durable preferences.
+- `lessons-learned.md`: ミス、繰り返しの摩擦、良かった進め方、長期的な好みのログ。
+- `decisions.md`: なぜその運用にしたかを残す判断メモ。
 
 ## Promotion path
 
@@ -16,3 +15,9 @@ lesson
 → project instructions when project-specific
 → global rules only after approval
 ```
+
+## 方針
+
+- global rulesを重くしすぎない。
+- まずlessons、playbooks、checklistsに蓄積する。
+- 何度も出るもの、長期的に重要なものだけ昇格候補にする。
