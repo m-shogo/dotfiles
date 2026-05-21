@@ -2,6 +2,25 @@
 
 新しいファイルやディレクトリを作る前に、短く確認します。
 
+## 0. 作業場所
+
+```text
+repoを作る・cloneする・initする・編集する？
+→ まずpwdを確認する。
+
+個人repo？
+→ ~/Developer/personal
+
+Codia repo？
+→ ~/Developer/work/codia
+
+pwdが ~/Documents, ~/Desktop, ~/Downloads 配下？
+→ そのまま続けない。正しい場所へ移すか、先に確認する。
+
+書き込み可能なcwd？
+→ 正しい配置の承認ではない。
+```
+
 ## 1. 所属先
 
 ```text

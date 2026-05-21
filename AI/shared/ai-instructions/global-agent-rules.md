@@ -9,8 +9,13 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 ## Workspace
 
 - Put real Git repositories under `~/Developer`.
+- Put personal repositories under `~/Developer/personal`.
+- Put Codia work repositories under `~/Developer/work/codia`.
 - Put AI notes, setup docs, prompts, and generated outputs under `~/AI`.
 - Do not create source repositories under `~/Documents`.
+- Before creating, cloning, initializing, or editing a repository, verify that the current path matches these placement rules.
+- If the cwd is under `~/Documents`, `~/Desktop`, `~/Downloads`, or another temporary location for source work, stop and relocate or ask before continuing.
+- A writable cwd or sandbox permission is not placement approval.
 
 ## File Placement
 
