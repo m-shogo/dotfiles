@@ -52,6 +52,12 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - If verification cannot run, explain why and give the next best command.
 - Put project-specific behavior in that repo's `AGENTS.md` or `CLAUDE.md`.
 
+## Documentation
+
+- When adding, deleting, moving, or renaming meaningful files in non-work repositories, check whether README or related docs should be updated.
+- Exclude repositories under `~/Developer/work/` unless the user explicitly asks.
+- Keep documentation updates scoped and factual.
+
 ## Learning Log
 
 - Do not edit global rules automatically.

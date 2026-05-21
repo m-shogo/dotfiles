@@ -36,9 +36,13 @@ for path in sorted(root.rglob("*")):
         continue
     files.append(rel)
 
-lines = [start]
-lines.append("\n以下は `scripts/update-readme-managed-files.sh` で自動更新されます。\n")
-lines.append("```text")
+lines = [
+    start,
+    "",
+    "以下は `scripts/update-readme-managed-files.sh` で自動更新されます。",
+    "",
+    "```text",
+]
 for rel in files:
     lines.append(rel)
 lines.append("```")
@@ -49,7 +53,7 @@ text = readme.read_text()
 if start in text and end in text:
     before, rest = text.split(start, 1)
     _, after = rest.split(end, 1)
-    text = before.rstrip() + "\n\n" + new_block + "\n" + after
+    text = before.rstrip() + "\n\n" + new_block + "\n\n" + after.lstrip("\n")
 else:
     anchor = "## AIメモの使い分け"
     section = "## 管理対象ファイル一覧\n\n" + new_block + "\n\n"

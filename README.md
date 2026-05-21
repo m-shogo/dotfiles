@@ -65,8 +65,6 @@ dot_codex/AGENTS.md
 ```
 <!-- managed-files:end -->
 
-
-
 ## AIメモの使い分け
 
 ```text
