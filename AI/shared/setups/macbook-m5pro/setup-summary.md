@@ -77,3 +77,26 @@
 ```bash
 brew bundle --file ~/AI/shared/setups/macbook-m5pro/Brewfile
 ```
+
+## Dotfiles
+
+Dotfiles are managed with chezmoi and stored in:
+
+```text
+git@github.com:m-shogo/dotfiles.git
+```
+
+Restore flow:
+
+```bash
+brew install chezmoi gitleaks
+chezmoi init git@github.com:m-shogo/dotfiles.git
+chezmoi diff
+chezmoi apply
+```
+
+Run secret scan before commits:
+
+```bash
+gitleaks detect --source ~/.local/share/chezmoi --redact --no-git --no-banner
+```
