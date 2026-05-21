@@ -32,4 +32,6 @@ git status --short
 gitleaks detect --source . --redact --no-git --no-banner
 ```
 
-If unsure, do not commit. Ask first.
+個人・dotfiles・AI管理リポジトリでは、プロジェクト固有の慣習がない限りcommit messageは日本語を基本にします。
+
+迷ったらcommitせず、先に確認します。

@@ -157,7 +157,7 @@ gitleaks detect --source . --redact --no-git --no-banner
 ```bash
 git status
 git add .
-git commit -m "Update dotfiles"
+git commit -m "dotfilesの運用ルールを更新"
 git push
 ```
 
@@ -205,7 +205,7 @@ commit前に、dotfiles repoの中へ秘密情報が混ざっていないか検�
 
 ```bash
 git add .
-git commit -m "..."
+git commit -m "変更内容を日本語で短く書く"
 git push
 ```
 

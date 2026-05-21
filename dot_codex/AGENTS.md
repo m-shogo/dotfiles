@@ -62,6 +62,8 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - When adding, deleting, moving, or renaming meaningful files in non-work repositories, check whether README or related docs should be updated.
 - Exclude repositories under `~/Developer/work/` unless the user explicitly asks.
 - Keep documentation updates scoped and factual.
+- Write README and related docs in Japanese by default for personal, dotfiles, and AI-managed repositories unless the project already uses another language.
+- Use Japanese commit messages by default for personal, dotfiles, and AI-managed repositories unless project-local conventions say otherwise.
 
 ## Learning Log
 

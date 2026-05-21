@@ -1,6 +1,6 @@
-# Dotfiles Before Push Checklist
+# Dotfiles push前チェックリスト
 
-Use this before pushing changes to `m-shogo/dotfiles`.
+`m-shogo/dotfiles` にpushする前に使います。
 
 ## 1. Review chezmoi changes
 
@@ -50,15 +50,15 @@ Expected:
 no leaks found
 ```
 
-## 6. Commit and push
+## 6. 日本語commitでpush
 
 ```bash
 git add .
-git commit -m "Update dotfiles"
+git commit -m "dotfilesの運用ルールを更新"
 git push
 ```
 
-## Stop if you see
+## 見つけたら止めるもの
 
 - SSH private keys
 - `.env` files
