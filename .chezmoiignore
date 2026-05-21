@@ -1,0 +1,4 @@
+# Repository metadata. Keep these in the dotfiles repo, but do not apply them to $HOME.
+README.md
+.gitignore
+.gitleaks.toml
