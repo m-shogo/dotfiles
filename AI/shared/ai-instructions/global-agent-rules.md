@@ -12,6 +12,14 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - Put AI notes, setup docs, prompts, and generated outputs under `~/AI`.
 - Do not create source repositories under `~/Documents`.
 
+## File Placement
+
+- Keep the Desktop as a temporary working surface; do not leave durable project files there.
+- Put generated images, screenshots, exports, and AI artifacts under `~/AI/outputs` with the appropriate subfolder.
+- Put reusable knowledge, setup notes, prompts, playbooks, and checklists under `~/AI/shared`.
+- Put uncertain or temporary classification files in `~/AI/archive` or `~/Downloads/_inbox` until they are sorted.
+- Do not add client data, private images, PDFs, CSVs, exports, or generated outputs to dotfiles.
+
 ## Install Policy
 
 - Check Homebrew before installing apps or developer tools.
