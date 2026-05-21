@@ -1,0 +1,79 @@
+# MacBook M5 Pro setup summary
+
+## Installed stack
+
+- Homebrew 5.1.11
+- Node.js 24.15.0 via mise
+- npm 11.14.1
+- pnpm 11.1.2 via Corepack
+- PHP 8.5.6
+- Composer 2.9.7
+- Docker Desktop 4.72.0
+- Docker Engine 29.4.2
+- Git 2.54.0
+- GitHub CLI 2.92.0
+- Claude Code 2.1.133
+- Claude Desktop 1.7196.3
+- Codex Desktop 26.513.31313
+- bat 0.26.1
+- eza 0.23.4
+- git-delta 0.19.2
+- HTTPie 3.2.4
+- tlrc 1.13.0, exposed as `tldr`
+- Atuin 18.16.1
+
+## Shell setup
+
+- Homebrew shellenv is loaded from `~/.zprofile`
+- mise, zoxide, direnv, and atuin are initialized from `~/.zshrc`
+- Git diffs use git-delta via global Git config
+
+## Installed GUI apps
+
+- Docker Desktop
+- Claude
+- Codex
+- Visual Studio Code
+- Ghostty
+- Raycast
+- Rectangle
+- Google Chrome 148.0.7778.168
+- Firefox 150.0.2
+- Figma 126.3.12
+- Stats 2.12.13
+- AppCleaner 3.6.8
+- AltTab 10.12.0
+- Shottr 1.9.1
+
+## Worklogs
+
+- [2026-05-19 worklog](./2026-05-19-worklog.md)
+
+## Workspace layout
+
+- `~/Developer`: Real Git repositories and development projects.
+- `~/AI`: AI tool notes, setup docs, prompts, and generated outputs.
+- `~/AI/shared/setups/macbook-m5pro`: This setup record.
+
+## Global AI instructions
+
+- Source of truth: `~/AI/shared/ai-instructions/global-agent-rules.md`
+- Cross-project learning log: `~/AI/shared/learning/lessons-learned.md`
+- Reusable workflows: `~/AI/shared/playbooks/`
+- Repeatable checks: `~/AI/shared/checklists/`
+- Codex global guidance: `~/.codex/AGENTS.md`
+- Claude Code user memory: `~/.claude/CLAUDE.md`
+- Sync command: `~/AI/shared/ai-instructions/sync-ai-instructions.sh`
+- OpenAI Docs MCP is configured for Codex and Claude Code as `openaiDeveloperDocs`.
+
+## Homebrew management
+
+- [Homebrew-first policy](./homebrew-policy.md)
+- [Manual installs](./manual-installs.md)
+- Run `brew-check` after installing apps or developer tools.
+
+## Rebuild command
+
+```bash
+brew bundle --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+```
