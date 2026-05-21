@@ -18,6 +18,12 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 - MacBook M5 Pro 用 Brewfile とセットアップメモ
 - Homebrew-first install policy
 
+## 主要ドキュメント
+
+- [dotfiles push前チェックリスト](AI/shared/checklists/dotfiles-before-push.md)
+- [commit安全確認チェックリスト](AI/shared/checklists/safe-to-commit.md)
+- [新しいMac復元playbook](AI/shared/playbooks/setup-new-mac-from-dotfiles.md)
+
 ## AIメモの使い分け
 
 ```text
