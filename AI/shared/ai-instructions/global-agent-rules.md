@@ -15,7 +15,10 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 ## File Placement
 
 - Keep the Desktop as a temporary working surface; do not leave durable project files there.
-- Put generated images, screenshots, exports, and AI artifacts under `~/AI/outputs` with the appropriate subfolder.
+- When working inside a Git repository, put project-owned generated files inside that repository, following its existing structure.
+- Use `~/AI/outputs` only for temporary, cross-project, or not-yet-owned generated artifacts.
+- Do not place repo-owned source files, assets, fixtures, docs, or screenshots in `~/AI/outputs` unless the user explicitly asks.
+- Put generated images, screenshots, exports, and AI artifacts under `~/AI/outputs` with the appropriate subfolder when they are not owned by a repository.
 - Put reusable knowledge, setup notes, prompts, playbooks, and checklists under `~/AI/shared`.
 - Put uncertain or temporary classification files in `~/AI/archive` or `~/Downloads/_inbox` until they are sorted.
 - Do not add client data, private images, PDFs, CSVs, exports, or generated outputs to dotfiles.

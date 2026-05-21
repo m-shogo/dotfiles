@@ -43,8 +43,11 @@ Desktop
 ~/Developer
 → Real Git repositories and source code.
 
+Git repository work
+→ Project-owned generated files go inside that repository, following its existing structure.
+
 ~/AI/outputs
-→ AI-generated images, screenshots, docs, exports, and other generated artifacts.
+→ Temporary, cross-project, or not-yet-owned generated images, screenshots, docs, exports, and other artifacts.
 
 ~/AI/shared
 → Reusable knowledge, setup notes, prompts, playbooks, checklists, and references.
