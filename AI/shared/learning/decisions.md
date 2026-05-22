@@ -33,3 +33,9 @@
 - 理由: 個人運用では日本語の方が読み返しやすく、意図を残しやすいため。
 - 運用: 既存プロジェクトの慣習がある場合はそちらを優先する。
 - 状態: active
+
+### JS/TS supply chain protection is template-first, not global-force
+
+- 理由: npm禁止、global `ignore-scripts=true`、全repoへのActions SHA pin強制は安全性が上がる一方で、通常開発の詰まりや回避行動を生みやすいため。
+- 運用: Mac全体ではnpm `min-release-age=7`、pnpm-first、downloaded code execution確認、lockfile尊重を基本にする。新規個人repoには必要に応じて `~/AI/shared/templates/js-ts-repo` を使う。
+- 状態: active

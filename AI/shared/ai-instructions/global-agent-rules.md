@@ -47,7 +47,8 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - Treat `npx`, `pnpm dlx`, `bunx`, `curl | bash`, and remote install scripts as downloaded code execution; ask before running them unless already approved for the task.
 - Keep npm `min-release-age=7` enabled, but do not enable global `ignore-scripts=true` unless the user explicitly asks.
 - Treat `.npmrc` as sensitive; only manage or share it when it contains no tokens, auth config, or private registry credentials.
-- For repositories that use GitHub Actions or dependency automation, consider Dependabot cooldown, secret scanning/push protection, and least-privilege Actions permissions per repository. Do not apply these automatically under `~/Developer/work/` unless asked.
+- For repositories that use GitHub Actions or dependency automation, consider Dependabot cooldown, secret scanning/push protection, frozen lockfile installs, and least-privilege Actions permissions per repository. Do not apply these automatically under `~/Developer/work/` unless asked.
+- For new personal JS/TS repositories, consider copying the template in `~/AI/shared/templates/js-ts-repo` instead of inventing CI and Dependabot config from scratch.
 
 ## Git and SSH
 

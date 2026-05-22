@@ -16,7 +16,9 @@
 3. `pnpm-lock.yaml` をcommitする。
 4. package追加前に `../checklists/js-ts-dependency-safety.md` を確認する。
 5. READMEにはinstall / dev / build / testコマンドを書く。
-6. GitHub ActionsやDependabotを入れる場合は、repoごとにsecurity設定を検討する。
+6. GitHub ActionsやDependabotを入れる場合は、`~/AI/shared/templates/js-ts-repo` を必要なファイルだけコピーする。
+7. CIでは `pnpm install --frozen-lockfile` を使う。
+8. Dependabotを入れる場合はcooldownを使い、PR数を増やしすぎない。
 
 ## 既存repo
 

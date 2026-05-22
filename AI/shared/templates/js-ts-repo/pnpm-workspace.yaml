@@ -1,0 +1,12 @@
+packages:
+  - "."
+
+# pnpm v11 already has a 1-day minimum release age by default.
+# For important public repos, consider uncommenting this stricter 7-day gate.
+# minimumReleaseAge: 10080
+
+# Approve dependency build scripts per repo when needed.
+# Example:
+# allowBuilds:
+#   esbuild: true
+#   sharp: true

@@ -10,7 +10,7 @@ Codex、Claude Code、今後使うAIツールで共有する再利用用メモ�
 - `playbooks/`: 何度も使える作業手順。
 - `checklists/`: 作業前後に短く確認する項目。
 - `prompts/`: 再利用するプロンプト。
-- `templates/`: Markdown、project、task用テンプレート。
+- `templates/`: Markdown、project、task用テンプレート。JS/TS repo用の安全テンプレートもここに置く。
 - `references/`: 安定した参照メモ。
 
 ## 使い分け

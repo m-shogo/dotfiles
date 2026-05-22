@@ -23,6 +23,8 @@ min-release-age=7
 - 既存repoはlockfileに従う。
 - npmは禁止しない。
 - `npx`, `pnpm dlx`, `bunx`, `curl | bash` は確認対象。
+- 新規個人repoでCI/Dependabotが必要なら `~/AI/shared/templates/js-ts-repo` を使う。
+- CIではfrozen lockfile installを基本にする。
 - `.npmrc` はtokenやprivate registry認証が入りやすいので、dotfilesに入れる時は中身を確認する。
 
 ## 確認コマンド

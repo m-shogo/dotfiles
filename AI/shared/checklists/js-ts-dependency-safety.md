@@ -49,6 +49,13 @@ remote install scripts
 - `ignore-scripts=true` はグローバルでは有効化しない。必要ならユーザーに確認する。
 - `.npmrc` はtokenやprivate registry認証が入りやすいので、共有前に必ず確認する。
 
+## CI safety
+
+- CIでは `pnpm install --frozen-lockfile` または `npm ci` を使う。
+- CIで通常の `pnpm install` や `npm install` を使う場合は理由を確認する。
+- GitHub Actions workflowには、まず `permissions: contents: read` を置く。必要なjobだけ権限を足す。
+- 重要repoではthird-party actionsのSHA pinを検討するが、全repo強制はしない。
+
 ## GitHub repo safety
 
 repoごとに必要なら検討します。

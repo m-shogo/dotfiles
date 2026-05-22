@@ -67,6 +67,11 @@ AI/shared/setups/macbook-m5pro/manual-installs.md
 AI/shared/setups/macbook-m5pro/npm-supply-chain-policy.md
 AI/shared/setups/macbook-m5pro/setup-summary.md
 AI/shared/templates/.keep
+AI/shared/templates/README.md
+AI/shared/templates/js-ts-repo/README.md
+AI/shared/templates/js-ts-repo/dot_github/dependabot.yml
+AI/shared/templates/js-ts-repo/dot_github/workflows/ci.yml
+AI/shared/templates/js-ts-repo/pnpm-workspace.yaml
 Developer/README.md
 Developer/personal/README.md
 Developer/personal/_sandbox/README.md
