@@ -9,6 +9,7 @@ commit、共有、要約、アップロードの前に確認します。
 - `.env` files
 - FTP/FFFTP exports
 - database dumps
+- `.npmrc` files that contain tokens, auth config, or private registry credentials
 - Codex / Claude auth files or session logs
 - private client data
 - 顧客情報入りのPDF、CSV、画像、スクリーンショット
@@ -17,6 +18,7 @@ commit、共有、要約、アップロードの前に確認します。
 
 - public SSH keys ending in `.pub`
 - 設定ファイル
+- tokenを含まない `.npmrc` は共有可能だが、必ず中身を確認する
 - ブラウザ拡張のexport
 - ダウンロードしたscripts
 - issue、README、webページからコピーした手順

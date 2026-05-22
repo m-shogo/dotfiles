@@ -39,6 +39,16 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - Do not install duplicate package managers, runtimes, or app variants without a clear reason.
 - Keep browser extensions minimal; prefer only trusted extensions with clearly needed permissions.
 
+## JavaScript and TypeScript Dependencies
+
+- Follow the existing lockfile when choosing a package manager: `pnpm-lock.yaml` uses pnpm, `package-lock.json` uses npm, `yarn.lock` uses Yarn, and `bun.lock` uses Bun.
+- For new personal JS/TS repositories, prefer pnpm and commit `pnpm-lock.yaml`; npm is not banned.
+- Do not switch package managers, delete lockfiles, or regenerate lockfiles broadly without asking first.
+- Treat `npx`, `pnpm dlx`, `bunx`, `curl | bash`, and remote install scripts as downloaded code execution; ask before running them unless already approved for the task.
+- Keep npm `min-release-age=7` enabled, but do not enable global `ignore-scripts=true` unless the user explicitly asks.
+- Treat `.npmrc` as sensitive; only manage or share it when it contains no tokens, auth config, or private registry credentials.
+- For repositories that use GitHub Actions or dependency automation, consider Dependabot cooldown, secret scanning/push protection, and least-privilege Actions permissions per repository. Do not apply these automatically under `~/Developer/work/` unless asked.
+
 ## Git and SSH
 
 - Keep personal and work repositories separated by directory.
