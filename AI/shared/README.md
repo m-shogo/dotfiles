@@ -9,6 +9,7 @@ Codex、Claude Code、今後使うAIツールで共有する再利用用メモ�
 - `learning/`: 学び、判断理由、繰り返しの摩擦、良かった運用。
 - `playbooks/`: 何度も使える作業手順。
 - `checklists/`: 作業前後に短く確認する項目。
+- `projects/`: 横断的なAI運用プロジェクトの入口。
 - `prompts/`: 再利用するプロンプト。
 - `templates/`: Markdown、project、task用テンプレート。JS/TS repo用の安全テンプレートもここに置く。
 - `references/`: 安定した参照メモ。
@@ -27,4 +28,7 @@ Codex、Claude Code、今後使うAIツールで共有する再利用用メモ�
 
 作業前後の確認
 → checklists/*.md
+
+横断プロジェクトの入口
+→ projects/*/README.md
 ```

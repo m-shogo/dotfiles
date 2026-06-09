@@ -57,6 +57,7 @@ AI/shared/playbooks/README.md
 AI/shared/playbooks/setup-js-ts-project.md
 AI/shared/playbooks/setup-new-mac-from-dotfiles.md
 AI/shared/playbooks/when-to-create-files.md
+AI/shared/projects/mac-ai-ops/README.md
 AI/shared/prompts/.keep
 AI/shared/references/.keep
 AI/shared/setups/macbook-m5pro/2026-05-19-worklog.md
