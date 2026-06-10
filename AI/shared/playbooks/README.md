@@ -7,6 +7,7 @@
 - `when-to-create-files.md`: ファイルやディレクトリを作る前の判断手順。
 - `setup-js-ts-project.md`: 新規個人JS/TS repoのpnpm-first運用と既存repoのlockfile尊重手順。
 - `setup-new-mac-from-dotfiles.md`: dotfilesから新しいMacを復元する手順。
+- `claude-codex-collaboration.md`: Claude Code CLIを作業担当、Codexをレビュー/統合担当にする手順。
 
 ## 使い方
 
