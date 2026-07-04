@@ -50,7 +50,15 @@ Expected:
 no leaks found
 ```
 
-## 6. 日本語commitでpush
+## 6. Review learning promotion proposals
+
+```bash
+lessons-review --action-plan --limit 5
+```
+
+This is advisory. Do not auto-promote global rules; use the output to decide what should become a checklist, playbook, project rule, or approved global rule.
+
+## 7. 日本語commitでpush
 
 ```bash
 git add .

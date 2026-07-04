@@ -39,7 +39,7 @@ brew install --cask CASK
 4. Run:
 
 ```bash
-~/AI/shared/setups/macbook-m5pro/scripts/check-homebrew-managed-apps.sh
+~/.local/bin/brew-check
 brew doctor
 ```
 
@@ -72,5 +72,5 @@ These do not need Homebrew management:
 ## Current check command
 
 ```bash
-~/AI/shared/setups/macbook-m5pro/scripts/check-homebrew-managed-apps.sh
+~/.local/bin/brew-check
 ```

@@ -10,6 +10,7 @@ Append concise cross-project learnings here.
 - Promote repeatable checks to `../checklists/`.
 - Archive stale entries.
 - Do not promote to global rules without explicit approval.
+- Run `lessons-review` to generate read-only promotion proposals.
 
 
 ## Entry format
@@ -151,3 +152,11 @@ Context: 「一回で決めつけない」ことをユーザーに指摘され�
 Lesson: 作業中に重要なミス、繰り返し摩擦、長期的に効く運用改善、ユーザーの強い好みが見えたら、ユーザーに促される前に自分から learning/playbook/checklist への記録候補として扱う。特に「cwdミス」「決めつけ」「検証不足」「危険操作境界」「Claude/Codex併用運用」のように再発すると大きく効くものは、会話で謝るだけで終わらせない。グローバルルールへ直行せず、まず concise に learning へ残し、昇格が必要なら明示して提案する。
 Suggested destination: global rules candidate
 Status: captured
+
+## 2026-06-12 - dotfilesをMac再現とAI共通ルールの原本にする
+
+Type: Good pattern / Preference
+Context: グローバルAIルールに「証拠確認、未検証分離、スコープ拡張禁止、Jina ReaderでのX読み取り」を入れたいが、repo固有コマンドまでglobalに入れると壊れやすいと相談した。
+Lesson: Macに流用する共通運用は `m-shogo/dotfiles` のchezmoi原本に置き、`~/AI/shared` と `~/.codex/AGENTS.md` / `~/.claude/CLAUDE.md` へ同期する。globalにはAIの仕事の仕方だけを置き、`pnpm test` や投資・競艇・OCR・映像制作などのrepo固有ルールは各repoの `AGENTS.md` / `CLAUDE.md` に置く。
+Suggested destination: playbook / global rules candidate
+Status: promoted

@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Review lessons-learned.md and propose promotion candidates."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+
+ENTRY_RE = re.compile(r"^## (?P<date>\d{4}-\d{2}-\d{2}) - (?P<title>.+)$")
+FIELD_RE = re.compile(r"^(?P<key>Type|Context|Lesson|Suggested destination|Status):\s*(?P<value>.*)$")
+TOKEN_RE = re.compile(r"[A-Za-z0-9_./:-]{4,}|[一-龥ぁ-んァ-ンー]{2,}")
+STOPWORDS = {
+    "action",
+    "agents.md",
+    "build",
+    "claude.md",
+    "code",
+    "commit",
+    "context",
+    "count",
+    "lesson",
+    "repo",
+    "status",
+    "test",
+    "captured",
+    "promoted",
+    "global",
+    "rules",
+    "candidate",
+    "project",
+    "instructions",
+    "playbook",
+    "checklist",
+    "suggested",
+    "destination",
+    "from",
+    "with",
+    "that",
+    "this",
+    "する",
+    "した",
+    "して",
+    "ある",
+    "いる",
+    "その",
+    "扱い",
+    "担当",
+}
+
+
+def read_text(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8", errors="ignore")
+
+
+def parse_entries(path: Path) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    current: dict[str, str] | None = None
+    current_field: str | None = None
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        entry_match = ENTRY_RE.match(line)
+        if entry_match:
+            if current:
+                entries.append(current)
+            current = {
+                "date": entry_match.group("date"),
+                "title": entry_match.group("title"),
+            }
+            current_field = None
+            continue
+
+        if current is None:
+            continue
+
+        field_match = FIELD_RE.match(line)
+        if field_match:
+            current_field = field_match.group("key")
+            current[current_field] = field_match.group("value").strip()
+            continue
+
+        if current_field and line.strip():
+            current[current_field] = f"{current.get(current_field, '')} {line.strip()}".strip()
+
+    if current:
+        entries.append(current)
+
+    return entries
+
+
+def split_destinations(value: str) -> list[str]:
+    if not value:
+        return []
+    parts = re.split(r",|/|\band\b", value)
+    return [part.strip().lower() for part in parts if part.strip()]
+
+
+def tokens_for(entry: dict[str, str]) -> set[str]:
+    text = " ".join(
+        [
+            entry.get("title", ""),
+            entry.get("Lesson", ""),
+            entry.get("Suggested destination", ""),
+        ]
+    ).lower()
+    tokens = {token.lower() for token in TOKEN_RE.findall(text)}
+    return {token for token in tokens if token not in STOPWORDS and len(token) >= 2}
+
+
+def target_texts(home: Path) -> dict[str, str]:
+    shared = home / "AI/shared"
+    return {
+        "global rules": read_text(shared / "ai-instructions/global-agent-rules.md"),
+        "learning README": read_text(shared / "learning/README.md"),
+        "playbooks": "\n".join(read_text(path) for path in (shared / "playbooks").glob("*.md")),
+        "checklists": "\n".join(read_text(path) for path in (shared / "checklists").glob("*.md")),
+    }
+
+
+def promotion_evidence(entry: dict[str, str], targets: dict[str, str]) -> list[dict[str, object]]:
+    entry_tokens = tokens_for(entry)
+    evidence: list[dict[str, object]] = []
+    if not entry_tokens:
+        return evidence
+
+    for name, text in targets.items():
+        haystack = text.lower()
+        matches = sorted(token for token in entry_tokens if token in haystack)
+        if len(matches) >= 4:
+            evidence.append(
+                {
+                    "target": name,
+                    "matched_tokens": matches[:8],
+                    "match_count": len(matches),
+                }
+            )
+    return evidence
+
+
+def classify(entry: dict[str, str], today: dt.date, targets: dict[str, str]) -> dict[str, object]:
+    status = entry.get("Status", "").lower()
+    destinations = split_destinations(entry.get("Suggested destination", ""))
+    entry_date = dt.date.fromisoformat(entry["date"])
+    age_days = (today - entry_date).days
+    evidence = promotion_evidence(entry, targets)
+
+    is_open = status == "captured"
+    is_global = any("global rules" in dest for dest in destinations)
+    is_project = any("project" in dest or "work-area" in dest for dest in destinations)
+    is_playbook = any("playbook" in dest for dest in destinations)
+    is_checklist = any("checklist" in dest for dest in destinations)
+    is_stale = is_open and age_days >= 30
+    maybe_promoted = is_open and bool(evidence)
+
+    suggested_action = "no action"
+    if status == "rejected":
+        suggested_action = "keep rejected"
+    elif status == "promoted":
+        suggested_action = "verify promoted destination still matches"
+    elif maybe_promoted:
+        suggested_action = "check evidence and change Status to promoted if already reflected"
+    elif is_global:
+        suggested_action = "review for explicit approval before global promotion"
+    elif is_project:
+        suggested_action = "move into the relevant repository AGENTS.md or CLAUDE.md"
+    elif is_playbook or is_checklist:
+        suggested_action = "promote to playbook or checklist if still useful"
+    elif is_open:
+        suggested_action = "review and choose destination"
+
+    return {
+        "age_days": age_days,
+        "destinations": destinations,
+        "is_open": is_open,
+        "is_global_candidate": is_open and is_global,
+        "is_project_candidate": is_open and is_project,
+        "is_playbook_or_checklist_candidate": is_open and (is_playbook or is_checklist),
+        "is_stale": is_stale,
+        "is_monthly": entry_date.year == today.year and entry_date.month == today.month,
+        "maybe_already_promoted": maybe_promoted,
+        "promotion_evidence": evidence,
+        "suggested_action": suggested_action,
+    }
+
+
+def repo_matches(entry: dict[str, object], repo: str | None) -> bool:
+    if not repo:
+        return True
+    needle = repo.lower()
+    searchable = " ".join(
+        str(entry.get(key, ""))
+        for key in ["title", "Type", "Context", "Lesson", "Suggested destination"]
+    ).lower()
+    return needle in searchable
+
+
+def build_review(entries: list[dict[str, str]], today: dt.date, repo: str | None, home: Path) -> dict[str, object]:
+    targets = target_texts(home)
+    reviewed = []
+    for entry in entries:
+        item = dict(entry)
+        item.update(classify(entry, today, targets))
+        if repo_matches(item, repo):
+            reviewed.append(item)
+
+    open_items = [item for item in reviewed if item["is_open"]]
+    global_candidates = [item for item in reviewed if item["is_global_candidate"]]
+    project_candidates = [item for item in reviewed if item["is_project_candidate"]]
+    playbook_or_checklist = [item for item in reviewed if item["is_playbook_or_checklist_candidate"]]
+    stale_items = [item for item in reviewed if item["is_stale"]]
+    monthly_items = [item for item in reviewed if item["is_monthly"]]
+    maybe_promoted = [item for item in reviewed if item["maybe_already_promoted"]]
+
+    return {
+        "date": today.isoformat(),
+        "repo_filter": repo,
+        "counts": {
+            "total": len(reviewed),
+            "open": len(open_items),
+            "global_candidates": len(global_candidates),
+            "project_candidates": len(project_candidates),
+            "playbook_or_checklist_candidates": len(playbook_or_checklist),
+            "stale_open": len(stale_items),
+            "this_month": len(monthly_items),
+            "possibly_already_promoted": len(maybe_promoted),
+        },
+        "global_candidates": global_candidates,
+        "project_candidates": project_candidates,
+        "playbook_or_checklist_candidates": playbook_or_checklist,
+        "stale_open": stale_items,
+        "this_month": monthly_items,
+        "possibly_already_promoted": maybe_promoted,
+        "action_plan": build_action_plan(maybe_promoted, global_candidates, project_candidates, playbook_or_checklist),
+    }
+
+
+def build_action_plan(
+    maybe_promoted: list[dict[str, object]],
+    global_candidates: list[dict[str, object]],
+    project_candidates: list[dict[str, object]],
+    playbook_or_checklist: list[dict[str, object]],
+) -> list[dict[str, object]]:
+    plan: list[dict[str, object]] = []
+
+    for item in maybe_promoted:
+        evidence = item.get("promotion_evidence", [])
+        target = evidence[0]["target"] if evidence else "known docs"
+        plan.append(
+            {
+                "priority": 1,
+                "entry": f"{item['date']} - {item['title']}",
+                "action": "Verify reflected content, then mark Status as promoted or leave captured with a note.",
+                "target": target,
+            }
+        )
+
+    for item in global_candidates:
+        if item in maybe_promoted:
+            continue
+        plan.append(
+            {
+                "priority": 2,
+                "entry": f"{item['date']} - {item['title']}",
+                "action": "Ask for explicit approval before adding or refining global-agent-rules.md.",
+                "target": "~/AI/shared/ai-instructions/global-agent-rules.md",
+            }
+        )
+
+    for item in project_candidates:
+        plan.append(
+            {
+                "priority": 3,
+                "entry": f"{item['date']} - {item['title']}",
+                "action": "Move project-specific behavior into the relevant repo AGENTS.md or CLAUDE.md.",
+                "target": item.get("Suggested destination", "project instructions"),
+            }
+        )
+
+    for item in playbook_or_checklist:
+        if item in maybe_promoted:
+            continue
+        plan.append(
+            {
+                "priority": 4,
+                "entry": f"{item['date']} - {item['title']}",
+                "action": "Promote reusable workflow to a playbook or repeatable guard to a checklist.",
+                "target": item.get("Suggested destination", "playbook/checklist"),
+            }
+        )
+
+    return sorted(plan, key=lambda item: (item["priority"], str(item["entry"])))
+
+
+def print_section(title: str, items: list[dict[str, object]], limit: int) -> None:
+    print(f"\n## {title}")
+    if not items:
+        print("- none")
+        return
+
+    for item in items[:limit]:
+        print(f"- {item['date']} - {item['title']}")
+        print(f"  Suggested: {item.get('Suggested destination', '')}")
+        print(f"  Action: {item['suggested_action']}")
+        evidence = item.get("promotion_evidence", [])
+        if evidence:
+            first = evidence[0]
+            print(f"  Evidence: {first['target']} matched {first['matched_tokens']}")
+    if len(items) > limit:
+        print(f"- ... {len(items) - limit} more")
+
+
+def print_counts(review: dict[str, object]) -> None:
+    counts = review["counts"]
+    print(f"# Lessons Review ({review['date']})")
+    if review.get("repo_filter"):
+        print(f"Repo filter: {review['repo_filter']}")
+    print()
+    print(f"- total entries: {counts['total']}")
+    print(f"- open captured entries: {counts['open']}")
+    print(f"- global candidates: {counts['global_candidates']}")
+    print(f"- project candidates: {counts['project_candidates']}")
+    print(f"- playbook/checklist candidates: {counts['playbook_or_checklist_candidates']}")
+    print(f"- possibly already promoted: {counts['possibly_already_promoted']}")
+    print(f"- entries this month: {counts['this_month']}")
+    print(f"- stale open entries: {counts['stale_open']}")
+    print()
+    print("This command only proposes review targets. It never edits global rules.")
+
+
+def print_text(review: dict[str, object], limit: int) -> None:
+    print_counts(review)
+    print_section("Possibly Already Promoted", review["possibly_already_promoted"], limit)
+    print_section("Global Rule Candidates", review["global_candidates"], limit)
+    print_section("Project Rule Candidates", review["project_candidates"], limit)
+    print_section("Playbook / Checklist Candidates", review["playbook_or_checklist_candidates"], limit)
+    print_section("Stale Open Entries", review["stale_open"], limit)
+
+
+def print_action_plan(review: dict[str, object], limit: int) -> None:
+    print(f"# Lessons Action Plan ({review['date']})")
+    if review.get("repo_filter"):
+        print(f"Repo filter: {review['repo_filter']}")
+    print()
+    plan = review["action_plan"]
+    if not plan:
+        print("- No promotion actions proposed.")
+        return
+    for item in plan[:limit]:
+        print(f"- P{item['priority']} {item['entry']}")
+        print(f"  Target: {item['target']}")
+        print(f"  Action: {item['action']}")
+    if len(plan) > limit:
+        print(f"- ... {len(plan) - limit} more")
+
+
+def print_monthly(review: dict[str, object], limit: int) -> None:
+    print(f"# Monthly Lessons Review ({review['date']})")
+    if review.get("repo_filter"):
+        print(f"Repo filter: {review['repo_filter']}")
+    print_section("Entries This Month", review["this_month"], limit)
+    print_section("Open Items To Review", [item for item in review["this_month"] if item["is_open"]], limit)
+    print()
+    print("## Action Plan")
+    plan = review["action_plan"]
+    if not plan:
+        print("- none")
+        return
+    for item in plan[:limit]:
+        print(f"- P{item['priority']} {item['entry']}")
+        print(f"  Target: {item['target']}")
+        print(f"  Action: {item['action']}")
+    if len(plan) > limit:
+        print(f"- ... {len(plan) - limit} more")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--file",
+        default=os.path.expanduser("~/AI/shared/learning/lessons-learned.md"),
+        help="Path to lessons-learned.md",
+    )
+    parser.add_argument("--repo", help="Only show entries mentioning this repo or destination")
+    parser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
+    parser.add_argument("--action-plan", action="store_true", help="Print a prioritized promotion plan")
+    parser.add_argument("--monthly", action="store_true", help="Print this month's review view")
+    parser.add_argument("--limit", type=int, default=8, help="Items to show per section")
+    args = parser.parse_args()
+
+    lessons_path = Path(args.file)
+    if not lessons_path.exists():
+        print(f"ERROR: lessons file not found: {lessons_path}", file=sys.stderr)
+        return 1
+
+    today = dt.date.today()
+    home = Path.home()
+    review = build_review(parse_entries(lessons_path), today, args.repo, home)
+    if args.json:
+        print(json.dumps(review, ensure_ascii=False, indent=2))
+    elif args.action_plan:
+        print_action_plan(review, args.limit)
+    elif args.monthly:
+        print_monthly(review, args.limit)
+    else:
+        print_text(review, args.limit)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -64,6 +64,13 @@ Mac、Homebrew、dotfiles、Codex、Claude Code、AIの学習ログをまとめ�
 - global rulesへ昇格すべき強い事故防止がないか。
 - dotfilesに未commit、未push、秘密情報混入がないか。
 
+使うコマンド:
+
+```bash
+lessons-review --monthly
+lessons-review --action-plan
+```
+
 global rulesは自動で変更しません。必ず確認してから反映します。
 
 ## 今後の残し方
@@ -77,4 +84,3 @@ global rulesは自動で変更しません。必ず確認してから反映し�
 - 次にやることは何か。
 
 迷ったら、まずここに短く追記するか、適切な `learning`、`playbooks`、`checklists` に分けます。
-

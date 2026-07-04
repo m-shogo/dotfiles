@@ -70,7 +70,7 @@
 
 - [Homebrew-first policy](./homebrew-policy.md)
 - [Manual installs](./manual-installs.md)
-- Run `brew-check` after installing apps or developer tools.
+- Run `~/.local/bin/brew-check` after installing apps or developer tools.
 
 ## Rebuild command
 

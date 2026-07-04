@@ -11,5 +11,11 @@ Apple apps currently present in `/Applications`:
 - Keynote
 - Numbers
 - Pages
+- Xcode
 
 These are Apple apps and do not need Homebrew Cask management.
+
+Other allowed apps currently present in `/Applications`:
+
+- Comfy Desktop: no matching Homebrew Cask found when checked.
+- SideBooks: no matching Homebrew Cask found when checked.

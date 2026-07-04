@@ -4,6 +4,8 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 
 このリポジトリは [chezmoi](https://www.chezmoi.io/) で管理しています。
 
+このMacでの編集元は `~/.local/share/chezmoi` です。通常は `chezmoi cd` で移動して編集します。
+
 ## 目的
 
 - 新しいPCでも同じ開発環境を再現しやすくする
@@ -78,6 +80,10 @@ Developer/personal/README.md
 Developer/personal/_sandbox/README.md
 dot_claude/CLAUDE.md
 dot_codex/AGENTS.md
+dot_local/bin/executable_brew-check
+dot_local/bin/executable_lessons-review
+dot_zprofile
+dot_zshrc
 private_dot_npmrc
 ```
 <!-- managed-files:end -->
@@ -124,6 +130,7 @@ repo内 AGENTS.md / CLAUDE.md
 
 ```text
 lesson
+→ lessons-review
 → playbook / checklist
 → project instructions
 → global rules candidate
@@ -131,7 +138,13 @@ lesson
 → global-agent-rules.md
 ```
 
-グローバルルールは自動で書き換えません。必要になったら提案し、承認後に反映します。
+`lessons-review` は自動レビュー・自動提案だけを行います。グローバルルールは自動で書き換えません。必要になったら提案し、承認後に反映します。
+
+```bash
+lessons-review --action-plan
+lessons-review --repo boat-pon
+lessons-review --monthly
+```
 
 ## 絶対にcommitしないもの
 
@@ -157,7 +170,7 @@ chezmoi apply
 
 ```bash
 ~/AI/shared/ai-instructions/sync-ai-instructions.sh
-brew-check
+~/.local/bin/brew-check
 ```
 
 ## 普段の運用

@@ -2,6 +2,20 @@
 
 Use this on a new Mac to restore the shared AI and setup environment.
 
+## Source of truth
+
+This dotfiles repository is the source of truth for reusable Mac setup.
+
+```text
+dotfiles repo
+→ chezmoi apply
+→ ~/AI/shared/...
+→ ~/.codex/AGENTS.md and ~/.claude/CLAUDE.md
+→ project repos read global rules plus their own AGENTS.md / CLAUDE.md
+```
+
+Project-specific commands, domain rules, and prohibitions belong in each repository's `AGENTS.md` or `CLAUDE.md`, not in the global rules.
+
 ## 1. Install Homebrew
 
 ```bash
@@ -63,16 +77,20 @@ This updates:
 ~/.claude/CLAUDE.md
 ```
 
+These files give Codex and Claude Code the shared work discipline. Individual repositories should add only their own rules on top.
+
 ## 8. Install Homebrew packages from Brewfile
 
 ```bash
 brew bundle --file ~/AI/shared/setups/macbook-m5pro/Brewfile
 ```
 
+When adding apps or developer tools later, check Homebrew first, update this Brewfile when appropriate, and run `~/.local/bin/brew-check`.
+
 ## 9. Verify setup
 
 ```bash
-brew-check
+~/.local/bin/brew-check
 chezmoi diff
 ```
 
@@ -80,9 +98,22 @@ Expected:
 
 ```text
 OK: Brewfile entries are installed.
-OK: /Applications apps are Homebrew-managed or explicitly ignored.
-Your system is ready to brew.
+OK: Homebrew is ready.
 ```
+
+## Ongoing learning loop
+
+When an AI agent repeats a mistake or learns a reusable workflow:
+
+```text
+one-time lesson
+→ ~/AI/shared/learning/lessons-learned.md
+→ checklist or playbook if it repeats
+→ project AGENTS.md / CLAUDE.md for repo-specific rules
+→ global-agent-rules.md only after approval
+```
+
+This keeps global rules short while still letting the setup improve over time.
 
 ## Notes
 

@@ -1,0 +1,10 @@
+eval "$(/opt/homebrew/bin/mise activate zsh)"
+eval "$(/opt/homebrew/bin/zoxide init zsh)"
+eval "$(/opt/homebrew/bin/direnv hook zsh)"
+eval "$(/opt/homebrew/bin/atuin init zsh)"
+
+# Homebrew-first install helpers
+brew-install-note() {
+  echo "Before manual installs, check Homebrew first: brew search <name>; brew info --cask <name>"
+  echo "If installed outside Homebrew, document it in ~/AI/shared/setups/macbook-m5pro/manual-installs.md"
+}

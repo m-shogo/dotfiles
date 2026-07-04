@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+brewfile="${BREWFILE:-$HOME/AI/shared/setups/macbook-m5pro/Brewfile}"
+
+if ! command -v brew >/dev/null 2>&1; then
+  printf 'ERROR: Homebrew is not installed or not on PATH.\n' >&2
+  exit 1
+fi
+
+if [[ ! -f "$brewfile" ]]; then
+  printf 'ERROR: Brewfile not found: %s\n' "$brewfile" >&2
+  exit 1
+fi
+
+brew bundle check --file "$brewfile" --no-upgrade
+brew doctor
+
+tmpdir="$(mktemp -d)"
+trap 'rm -rf "$tmpdir"' EXIT
+
+brew list --cask > "$tmpdir/casks.txt"
+find /Applications -maxdepth 1 -name '*.app' -type d -print | sort > "$tmpdir/apps.txt"
+
+if [[ -s "$tmpdir/casks.txt" ]]; then
+  xargs brew info --cask --json=v2 < "$tmpdir/casks.txt" > "$tmpdir/casks.json"
+else
+  printf '{"casks":[]}' > "$tmpdir/casks.json"
+fi
+
+python3 - "$tmpdir/casks.json" "$tmpdir/apps.txt" <<'PY'
+import json
+import pathlib
+import plistlib
+import sys
+
+casks_json = pathlib.Path(sys.argv[1])
+apps_txt = pathlib.Path(sys.argv[2])
+
+ignored_bundle_ids = {
+    "com.apple.garageband10",
+    "com.apple.iMovieApp",
+    "com.apple.Keynote",
+    "com.apple.Numbers",
+    "com.apple.Pages",
+    "com.apple.dt.Xcode",
+    "com.todesktop.241012ess7yxs0e",
+}
+
+ignored_names = {
+    "Comfy Desktop.app",
+    "GarageBand.app",
+    "iMovie.app",
+    "Keynote.app",
+    "Numbers.app",
+    "Pages.app",
+    "SideBooks.app",
+    "Xcode.app",
+}
+
+with casks_json.open() as f:
+    data = json.load(f)
+
+managed_apps = set()
+for cask in data.get("casks", []):
+    for artifact in cask.get("artifacts", []):
+        if not isinstance(artifact, dict) or "app" not in artifact:
+            continue
+        app_value = artifact["app"]
+        if isinstance(app_value, list):
+            app_value = app_value[0]
+        if isinstance(app_value, str):
+            managed_apps.add(pathlib.Path(app_value).name)
+
+unmanaged = []
+for line in apps_txt.read_text().splitlines():
+    path = pathlib.Path(line)
+    app_name = path.name
+    if app_name in managed_apps or app_name in ignored_names:
+        continue
+
+    bundle_id = None
+    info_plist = path / "Contents" / "Info.plist"
+    if info_plist.exists():
+        try:
+            with info_plist.open("rb") as f:
+                bundle_id = plistlib.load(f).get("CFBundleIdentifier")
+        except Exception:
+            bundle_id = None
+
+    if bundle_id in ignored_bundle_ids:
+        continue
+
+    unmanaged.append((app_name, str(path), bundle_id or "unknown"))
+
+if unmanaged:
+    print("WARN: unmanaged /Applications apps found:")
+    for app_name, path, bundle_id in unmanaged:
+        print(f"- {app_name} ({bundle_id}) -> {path}")
+    sys.exit(1)
+
+print("OK: /Applications apps are Homebrew-managed or explicitly ignored.")
+PY
+
+printf 'OK: Brewfile entries are installed.\n'
+printf 'OK: Homebrew is ready.\n'
