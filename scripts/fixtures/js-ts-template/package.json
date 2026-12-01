@@ -1,0 +1,13 @@
+{
+  "name": "js-ts-template-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node --check app.js && node --check app.test.js",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --strict --target es2022 app.js",
+    "test": "node --test app.test.js",
+    "build": "tsc --allowJs --target es2022 --outDir dist app.js"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

@@ -8,29 +8,15 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Typecheck
-        run: pnpm run typecheck --if-present
-
-      - name: Test
-        run: pnpm run test --if-present
-
-      - name: Build
-        run: pnpm run build --if-present
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - run: mise exec -- pnpm install --frozen-lockfile
+      - run: mise exec -- pnpm run lint
+      - run: mise exec -- pnpm run typecheck
+      - run: mise exec -- pnpm run --if-present test
+      - run: mise exec -- pnpm run build

@@ -33,6 +33,7 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 以下は `scripts/update-readme-managed-files.sh` で自動更新されます。
 
 ```text
+.github/workflows/verify-js-ts-template.yml
 AI/README.md
 AI/archive/.keep
 AI/claude-code/README.md
@@ -56,6 +57,7 @@ AI/shared/learning/README.md
 AI/shared/learning/decisions.md
 AI/shared/learning/lessons-learned.md
 AI/shared/playbooks/README.md
+AI/shared/playbooks/setup-git-accounts.md
 AI/shared/playbooks/setup-js-ts-project.md
 AI/shared/playbooks/setup-new-mac-from-dotfiles.md
 AI/shared/playbooks/when-to-create-files.md
@@ -72,8 +74,11 @@ AI/shared/setups/macbook-m5pro/setup-summary.md
 AI/shared/templates/.keep
 AI/shared/templates/README.md
 AI/shared/templates/js-ts-repo/README.md
+AI/shared/templates/js-ts-repo/dot_env.example
 AI/shared/templates/js-ts-repo/dot_github/dependabot.yml
 AI/shared/templates/js-ts-repo/dot_github/workflows/ci.yml
+AI/shared/templates/js-ts-repo/dot_gitignore
+AI/shared/templates/js-ts-repo/mise.toml
 AI/shared/templates/js-ts-repo/pnpm-workspace.yaml
 Developer/README.md
 Developer/personal/README.md
@@ -87,6 +92,10 @@ dot_zprofile
 dot_zshrc
 private_dot_claude/CLAUDE.md
 private_dot_npmrc
+scripts/fixtures/js-ts-template/app.js
+scripts/fixtures/js-ts-template/app.test.js
+scripts/fixtures/js-ts-template/package.json
+scripts/fixtures/js-ts-template/pnpm-lock.yaml
 ```
 <!-- managed-files:end -->
 

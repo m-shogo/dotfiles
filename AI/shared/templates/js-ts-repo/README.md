@@ -1,29 +1,34 @@
-# JS/TS repo template
+# 個人向け JS/TS リポジトリテンプレート
 
-新規個人JS/TS repoで、必要な時だけコピーして使う安全寄りテンプレートです。
+新規個人 repo のローカルと CI で同じ Node.js・pnpm を使います。会社や既存 repo では、その repo のバージョン指定・lockfile・運用ルールを優先します。
 
-## 目的
+## 初回セットアップ
 
-- pnpm-firstにする
-- lockfileを守る
-- CIで最小権限を使う
-- Dependabot更新を少し冷ます
-- 不便なグローバル強制を避ける
+適用済みの `~/AI/shared/templates/js-ts-repo/` から必要なファイルを、新規 repo のルートにコピーします。
 
-## 使い方
-
-repo rootで必要なファイルだけコピーします。
+- `mise.toml` と `pnpm-workspace.yaml` は開発環境と pnpm の設定です。
+- `.gitignore` と `.env.example` は実際に使う環境変数や生成物に合わせます。
+- `.github/workflows/ci.yml` と `.github/dependabot.yml` は GitHub を使う場合にコピーします。
+- `package.json` に `dev`、`lint`、`typecheck`、`build` を定義します。テストがある場合は `test` も定義します。必要なツールは `devDependencies` に入れます。
 
 ```bash
-cp ~/AI/shared/templates/js-ts-repo/pnpm-workspace.yaml ./pnpm-workspace.yaml
-mkdir -p .github/workflows
-cp ~/AI/shared/templates/js-ts-repo/.github/workflows/ci.yml ./.github/workflows/ci.yml
-cp ~/AI/shared/templates/js-ts-repo/.github/dependabot.yml ./.github/dependabot.yml
+mise trust
+mise install
+mise exec -- pnpm install
+mise exec -- pnpm run dev
 ```
 
-## 方針
+生成した `pnpm-lock.yaml` をコミットします。2回目以降の再現確認と CI は `mise exec -- pnpm install --frozen-lockfile` を使います。Node と pnpm を更新するときは `mise.toml` を更新し、lockfile と CI を一緒に検証します。
 
-- 既存repoには勝手に適用しない。
-- `package-lock.json` や `yarn.lock` があるrepoには、先に確認してから使う。
-- 重要repoではthird-party actionsのSHA pinを検討する。
-- work配下では明示された時だけ使う。
+## 開発の入口
+
+- README にセットアップ、開発サーバー、検証、ビルドのコマンドを書きます。ローカルと CI で同じスクリプトを使い、AI にも README を入口として案内します。
+- `.env.example` には変数の用途と安全なサンプル値を書きます。必須変数は起動時に検証し、実値は端末またはデプロイ先で管理します。
+- 依存ライブラリのビルドスクリプトが必要な場合は内容を確認し、`pnpm-workspace.yaml` で必要なものだけ許可します。
+- CI の `lint`、`typecheck`、`build` は必須です。テストを入れた repo では、`test` からも `--if-present` を外します。
+
+## 画面品質
+
+- フォーム、ログイン、購入など、壊れると困る導線から Playwright で検証します。テストに本番の認証情報や実データを使う必要がないよう、テスト環境とデータを用意します。
+- スマホ幅とデスクトップ幅、キーボード操作、フォーカスの見え方、フォームのラベルとエラーを確認します。自動検査に加えて主要な操作を人でも確認します。
+- Safari が対象なら Playwright の WebKit を検証対象に加え、重要な画面は実際の Safari でも確認します。対象ブラウザー、UI の構成、テスト範囲は repo の README に記録します。

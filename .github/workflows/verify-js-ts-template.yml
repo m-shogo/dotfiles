@@ -1,0 +1,40 @@
+name: Verify JS/TS template
+
+on:
+  push:
+    paths:
+      - 'AI/shared/templates/js-ts-repo/**'
+      - 'scripts/fixtures/js-ts-template/**'
+      - '.github/workflows/verify-js-ts-template.yml'
+  pull_request:
+    paths:
+      - 'AI/shared/templates/js-ts-repo/**'
+      - 'scripts/fixtures/js-ts-template/**'
+      - '.github/workflows/verify-js-ts-template.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare a clean project
+        run: |
+          mkdir template-check
+          cp AI/shared/templates/js-ts-repo/{mise.toml,pnpm-workspace.yaml} template-check/
+          cp scripts/fixtures/js-ts-template/* template-check/
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          working_directory: template-check
+          cache: false
+      - name: Run the template's project checks
+        working-directory: template-check
+        run: |
+          sed -n 's/^      - run: //p' ../AI/shared/templates/js-ts-repo/dot_github/workflows/ci.yml > ci-checks.sh
+          test -s ci-checks.sh
+          bash -e ci-checks.sh
