@@ -47,10 +47,12 @@ For a public repository, HTTPS also works without signing in. For a private repo
 ## 4. Initialize dotfiles
 
 ```bash
-chezmoi init git@github.com:m-shogo/dotfiles.git
+chezmoi --source "$HOME/Developer/personal/dotfiles" init git@github.com:m-shogo/dotfiles.git
 # If the repository is public and SSH is not configured:
-# chezmoi init https://github.com/m-shogo/dotfiles.git
+# chezmoi --source "$HOME/Developer/personal/dotfiles" init https://github.com/m-shogo/dotfiles.git
 ```
+
+Set `sourceDir` in `~/.config/chezmoi/chezmoi.toml` to the absolute path of `~/Developer/personal/dotfiles`. Keep any existing configuration entries and verify the path with `chezmoi source-path`.
 
 ## 5. Review before applying
 

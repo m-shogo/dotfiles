@@ -90,7 +90,8 @@ Restore flow:
 
 ```bash
 brew install chezmoi gitleaks
-chezmoi init git@github.com:m-shogo/dotfiles.git
+chezmoi --source "$HOME/Developer/personal/dotfiles" init git@github.com:m-shogo/dotfiles.git
+# ~/.config/chezmoi/chezmoi.toml に sourceDir として上記の絶対パスを設定する。
 chezmoi diff
 chezmoi apply
 ```
@@ -98,5 +99,5 @@ chezmoi apply
 Run secret scan before commits:
 
 ```bash
-gitleaks dir ~/.local/share/chezmoi --redact --no-banner
+gitleaks dir ~/Developer/personal/dotfiles --redact --no-banner
 ```

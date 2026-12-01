@@ -4,7 +4,7 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 
 このリポジトリは [chezmoi](https://www.chezmoi.io/) で管理しています。
 
-このMacでの編集元は `~/.local/share/chezmoi` です。通常は `chezmoi cd` で移動して編集します。
+このMacでの編集元は `~/Developer/personal/dotfiles` です。通常は `chezmoi cd` で移動して編集します。
 
 ## 目的
 
@@ -161,7 +161,8 @@ lessons-review --monthly
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew install chezmoi gitleaks
-chezmoi init git@github.com:m-shogo/dotfiles.git
+chezmoi --source "$HOME/Developer/personal/dotfiles" init git@github.com:m-shogo/dotfiles.git
+# ~/.config/chezmoi/chezmoi.toml に sourceDir として上記の絶対パスを設定する。
 chezmoi diff
 chezmoi apply
 ```
@@ -221,7 +222,7 @@ chezmoi cd
 chezmoiの管理repoへ移動します。このMacでは実体はここです。
 
 ```text
-~/.local/share/chezmoi
+~/Developer/personal/dotfiles
 ```
 
 ```bash
@@ -251,7 +252,7 @@ secret scanと差分確認が終わったあと、dotfiles repoへcommitしてGi
 ~/AI
 → 実際にAI作業で使う場所。生成物や一時ファイルも入る。
 
-~/.local/share/chezmoi/AI
+~/Developer/personal/dotfiles/AI
 → 他のPCにも共有・復元したい安全な骨組みと設定だけを入れる場所。
 ```
 

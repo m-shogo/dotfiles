@@ -42,7 +42,7 @@ _archive
 
 ## 個人と会社の Git 設定
 
-- 個人リポジトリは `~/Developer/personal/` に置きます。Git の `includeIf "gitdir:~/Developer/personal/"` で個人用の設定を読み込みます。chezmoi のリポジトリは配置先が異なるため、そのリポジトリのローカル設定から個人用の設定を読み込みます。
+- 個人リポジトリは `~/Developer/personal/` に置きます。Git の `includeIf "gitdir:~/Developer/personal/"` で個人用の設定を読み込みます。chezmoi のリポジトリも `~/Developer/personal/dotfiles/` に置くため、この設定が適用されます。
 - 会社ごとに `~/Developer/work/<会社名>/` を用意します。会社ごとの `includeIf` でコミット名義を読み込みます。Git の `user.useConfigOnly=true` を設定し、名義の推測を防ぎます。
 - 認証は会社の指定に従います。SSH を使う場合は会社・アカウントごとの鍵とホスト別名を使い、`IdentitiesOnly yes` を指定します。HTTPS 指定の場合は、対象ホスト・アカウントに限定して認証を設定します。コミット名義と GitHub の認証はそれぞれ確認します。
 - 会社を追加するときに確認する情報は、社名の短縮名、Git ホスト、会社アカウント、コミット用の表示名とメール、会社指定の認証方式です。会社の設定、鍵、認証情報は各端末のローカルに保存します。

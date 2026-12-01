@@ -19,7 +19,7 @@ chezmoi cd
 Expected repository:
 
 ```text
-~/.local/share/chezmoi
+~/Developer/personal/dotfiles
 ```
 
 ## 3. Check Git status
