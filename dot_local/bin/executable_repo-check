@@ -7,10 +7,12 @@ import subprocess
 import sys
 
 
-def git(*args):
+def git(*args, allow_missing=False):
     result = subprocess.run(
         ["git", "-C", location, *args], text=True, capture_output=True
     )
+    if result.returncode == 1 and allow_missing:
+        return ""
     if result.returncode:
         raise SystemExit(f"Git could not verify: {' '.join(args)}")
     return result.stdout.strip()
@@ -40,6 +42,24 @@ for kind in ("AUTHOR", "COMMITTER"):
     identity = git("var", f"GIT_{kind}_IDENT")
     if identity.rsplit(" ", 2)[0] != f"{expected_name} <{expected_email}>":
         raise SystemExit(f"{kind.capitalize()} does not match the {profile} profile.")
+
+branch = git("symbolic-ref", "--quiet", "--short", "HEAD", allow_missing=True)
+branch_push_remote = (
+    git("config", "--get", f"branch.{branch}.pushRemote", allow_missing=True)
+    if branch else ""
+)
+branch_remote = (
+    git("config", "--get", f"branch.{branch}.remote", allow_missing=True)
+    if branch else ""
+)
+default_remote = (
+    branch_push_remote
+    or git("config", "--get", "remote.pushDefault", allow_missing=True)
+    or branch_remote
+    or "origin"
+)
+if default_remote != "origin":
+    raise SystemExit("Git's default push remote differs from origin.")
 
 urls = git("remote", "get-url", "--push", "--all", "origin").splitlines()
 if len(urls) != 1:

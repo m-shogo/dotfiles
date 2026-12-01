@@ -110,6 +110,10 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-verify-") as temporary:
     run("git", "-C", str(existing), "remote", "add", "origin",
         "git@github.com:m-shogo/exists.git", env=env)
     run(verify, str(existing), env=env, capture_output=True)
+    run("git", "-C", str(existing), "config", "remote.pushDefault", "other", env=env)
+    rejected = subprocess.run([verify, str(existing)], env=env, capture_output=True)
+    assert rejected.returncode != 0 and b"default push remote differs" in rejected.stderr
+    run("git", "-C", str(existing), "config", "--unset", "remote.pushDefault", env=env)
     run("git", "-C", str(existing), "remote", "set-url", "--push", "origin",
         "https://github.com/CODIA-Corp/example.git", env=env)
     rejected = subprocess.run([verify, str(existing)], env=env, capture_output=True)
