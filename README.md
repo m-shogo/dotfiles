@@ -202,6 +202,19 @@ chezmoi apply
 ~/.local/bin/brew-check
 ```
 
+## Node.js と pnpm
+
+Node.js と pnpm は mise に統一します。Homebrew で mise を導入し、開発用の Node.js は mise で追加します。通常は管理対象の `~/.config/mise/config.toml` にある Node 24 と pnpm 11 が選ばれ、プロジェクトのバージョン指定があればそちらを優先します。
+
+Node 26 を使う案件では、案件の指定バージョンを mise で導入してください。以前の Homebrew 版と同じバージョンを単発で使う例です。
+
+```bash
+mise install node@26.13.1
+mise exec node@26.13.1 -- node --version
+```
+
+普段のシェルで選ばれる版は `mise which node` と `node --version` で確認できます。
+
 ## dotfiles の検証
 
 GitHub Actions では一時ディレクトリに chezmoi を2回適用し、共通AI指示、ファイル権限、シェル構文、リポジトリ振り分けを確認します。Brewfileの解析と Git 履歴の秘密情報検査も実行します。
