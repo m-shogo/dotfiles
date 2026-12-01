@@ -6,8 +6,9 @@ readme="$repo_root/README.md"
 
 cd "$repo_root"
 
-python3 - "$readme" <<'PY'
+python3 - "$readme" "${1:-}" <<'PY'
 import pathlib
+import subprocess
 import sys
 
 readme = pathlib.Path(sys.argv[1])
@@ -15,7 +16,7 @@ root = readme.parent
 start = "<!-- managed-files:start -->"
 end = "<!-- managed-files:end -->"
 
-excluded_dirs = {".git"}
+excluded_dirs = {".git", ".github", "scripts"}
 excluded_files = {
     "README.md",
     ".chezmoiignore",
@@ -24,17 +25,16 @@ excluded_files = {
     "scripts/update-readme-managed-files.sh",
 }
 
-files = []
-for path in sorted(root.rglob("*")):
-    rel = path.relative_to(root).as_posix()
-    parts = set(path.relative_to(root).parts)
-    if path.is_dir():
-        continue
-    if parts & excluded_dirs:
-        continue
-    if rel in excluded_files:
-        continue
-    files.append(rel)
+paths = subprocess.check_output(
+    ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+    cwd=root,
+).decode().split("\0")
+files = [
+    rel for rel in sorted(set(paths))
+    if rel and (root / rel).is_file()
+    and not excluded_dirs.intersection(pathlib.PurePosixPath(rel).parts)
+    and rel not in excluded_files
+]
 
 lines = [
     start,
@@ -49,7 +49,8 @@ lines.append("```")
 lines.append(end)
 new_block = "\n".join(lines)
 
-text = readme.read_text()
+original = readme.read_text()
+text = original
 if start in text and end in text:
     before, rest = text.split(start, 1)
     _, after = rest.split(end, 1)
@@ -62,5 +63,13 @@ else:
     else:
         text = text.rstrip() + "\n\n" + section
 
-readme.write_text(text)
+mode = sys.argv[2]
+if mode == "--check":
+    if text != original:
+        sys.exit("README の管理対象一覧が古くなっています。scripts/update-readme-managed-files.sh を実行してください。")
+elif not mode:
+    if text != original:
+        readme.write_text(text)
+else:
+    sys.exit("Usage: scripts/update-readme-managed-files.sh [--check]")
 PY

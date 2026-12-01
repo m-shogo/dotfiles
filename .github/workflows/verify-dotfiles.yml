@@ -1,0 +1,30 @@
+name: Verify dotfiles
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install verification tools
+        run: brew install chezmoi gitleaks
+      - name: Scan Git history with redaction
+        run: gitleaks git . --redact --no-banner
+      - name: Verify safe restore and shell configuration
+        run: python3 scripts/verify-dotfiles.py
+      - name: Parse package inventories
+        run: |
+          brew bundle list --file AI/shared/setups/macbook-m5pro/Brewfile
+          brew bundle list --mas --file AI/shared/setups/macbook-m5pro/Brewfile.appstore

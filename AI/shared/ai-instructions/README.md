@@ -6,7 +6,7 @@ Keep this file set focused on AI work discipline: evidence checks, reporting, sc
 
 Do not put repository-specific commands or domain rules here. Put those in the target repository's `AGENTS.md` or `CLAUDE.md`.
 
-Generated copies are installed to:
+chezmoi renders both instruction files directly from `global-agent-rules.md`:
 
 - `~/.codex/AGENTS.md`
 - `~/.claude/CLAUDE.md`
@@ -17,4 +17,4 @@ Run:
 ~/AI/shared/ai-instructions/sync-ai-instructions.sh
 ```
 
-Then restart Codex or Claude Code sessions so they reload instructions.
+Use the same command with `--check` to verify the installed files without changing them. Start a new Codex or Claude Code session to load updated instructions.

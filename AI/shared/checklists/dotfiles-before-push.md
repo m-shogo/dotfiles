@@ -38,10 +38,11 @@ Confirm there are no unexpected files.
 
 Run this after adding, deleting, or moving managed files. It updates the generated managed-file list in `README.md`.
 
-## 5. Run secret scan
+## 5. Verify a clean restore and scan for secrets
 
 ```bash
-gitleaks detect --source . --redact --no-git --no-banner
+python3 scripts/verify-dotfiles.py
+gitleaks dir . --redact --no-banner
 ```
 
 Expected:
@@ -49,6 +50,8 @@ Expected:
 ```text
 no leaks found
 ```
+
+GitHub Actions runs the same restore check and scans Git history with redaction.
 
 ## 6. Review learning promotion proposals
 
@@ -61,7 +64,7 @@ This is advisory. Do not auto-promote global rules; use the output to decide wha
 ## 7. 日本語commitでpush
 
 ```bash
-git add .
+git add -- path/to/reviewed-file
 git commit -m "dotfilesの運用ルールを更新"
 git push
 ```

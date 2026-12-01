@@ -2,4 +2,10 @@ if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-export PATH="$HOME/.local/bin:$PATH"
+typeset -U path
+path=("$HOME/.local/bin" "${path[@]}")
+
+# Docker Desktop also supports installing its CLI tools in the user directory.
+if [[ -d "$HOME/.docker/bin" ]]; then
+  path+=("$HOME/.docker/bin")
+fi

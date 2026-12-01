@@ -33,7 +33,6 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 以下は `scripts/update-readme-managed-files.sh` で自動更新されます。
 
 ```text
-.github/workflows/verify-js-ts-template.yml
 AI/README.md
 AI/archive/.keep
 AI/claude-code/README.md
@@ -84,7 +83,7 @@ AI/shared/templates/js-ts-repo/pnpm-workspace.yaml
 Developer/README.md
 Developer/personal/README.md
 Developer/personal/_sandbox/README.md
-dot_codex/AGENTS.md
+dot_codex/AGENTS.md.tmpl
 dot_config/mise/config.toml
 dot_local/bin/executable_brew-check
 dot_local/bin/executable_brew-install
@@ -92,12 +91,8 @@ dot_local/bin/executable_lessons-review
 dot_local/bin/executable_repo-clone
 dot_zprofile
 dot_zshrc
-private_dot_claude/CLAUDE.md
+private_dot_claude/CLAUDE.md.tmpl
 private_dot_npmrc
-scripts/fixtures/js-ts-template/app.js
-scripts/fixtures/js-ts-template/app.test.js
-scripts/fixtures/js-ts-template/package.json
-scripts/fixtures/js-ts-template/pnpm-lock.yaml
 ```
 <!-- managed-files:end -->
 
@@ -187,6 +182,16 @@ chezmoi apply
 ~/.local/bin/brew-check
 ```
 
+## dotfiles の検証
+
+GitHub Actions では一時ディレクトリに chezmoi を2回適用し、共通AI指示、ファイル権限、シェル構文、リポジトリ振り分けを確認します。Brewfileの解析と Git 履歴の秘密情報検査も実行します。
+
+```bash
+python3 scripts/verify-dotfiles.py
+~/AI/shared/ai-instructions/sync-ai-instructions.sh --check
+gitleaks dir . --redact --no-banner
+```
+
 ## 普段の運用
 
 ```bash
@@ -200,7 +205,7 @@ gitleaks dir . --redact --no-banner
 
 ```bash
 git status
-git add .
+git add -- path/to/reviewed-file
 git commit -m "dotfilesの運用ルールを更新"
 git push
 ```
@@ -248,7 +253,7 @@ gitleaks dir . --redact --no-banner
 commit前に、dotfiles repoの中へ秘密情報が混ざっていないか検査します。`--redact` は検出時に値を伏せるための指定です。
 
 ```bash
-git add .
+git add -- path/to/reviewed-file
 git commit -m "変更内容を日本語で短く書く"
 git push
 ```
