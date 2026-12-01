@@ -9,5 +9,5 @@
     "test": "node --test app.test.js",
     "build": "tsc --allowJs --target es2022 --outDir dist app.js"
   },
-  "devDependencies": { "typescript": "5.9.3" }
+  "devDependencies": { "typescript": "7.0.2" }
 }
