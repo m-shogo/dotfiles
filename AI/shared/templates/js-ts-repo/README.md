@@ -7,6 +7,7 @@
 適用済みの `~/AI/shared/templates/js-ts-repo/` から必要なファイルを、新規 repo のルートにコピーします。
 
 - `mise.toml` と `pnpm-workspace.yaml` は開発環境と pnpm の設定です。
+- AI に作業を頼む repo では `AGENTS.md` と `CLAUDE.md` をセットでコピーします。プロジェクト固有の指示は `AGENTS.md` を編集し、Claude Code は同じ内容を読み込みます。
 - `.gitignore` と `.env.example` は実際に使う環境変数や生成物に合わせます。
 - `.github/workflows/ci.yml` と `.github/dependabot.yml` は GitHub を使う場合にコピーします。
 - `package.json` に `dev`、`lint`、`typecheck`、`build` を定義します。テストがある場合は `test` も定義します。必要なツールは `devDependencies` に入れます。

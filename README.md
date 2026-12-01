@@ -69,10 +69,13 @@ AI/shared/setups/macbook-m5pro/Brewfile.appstore
 AI/shared/setups/macbook-m5pro/directory-structure.md
 AI/shared/setups/macbook-m5pro/homebrew-policy.md
 AI/shared/setups/macbook-m5pro/manual-installs.md
+AI/shared/setups/macbook-m5pro/monthly-maintenance.md
 AI/shared/setups/macbook-m5pro/npm-supply-chain-policy.md
 AI/shared/setups/macbook-m5pro/setup-summary.md
 AI/shared/templates/.keep
 AI/shared/templates/README.md
+AI/shared/templates/js-ts-repo/AGENTS.md
+AI/shared/templates/js-ts-repo/CLAUDE.md
 AI/shared/templates/js-ts-repo/README.md
 AI/shared/templates/js-ts-repo/dot_env.example
 AI/shared/templates/js-ts-repo/dot_github/dependabot.yml

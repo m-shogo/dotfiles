@@ -86,6 +86,7 @@ Use the main Brewfile for Homebrew apps including Comfy Desktop. See [App Store 
 ## Homebrew management
 
 - [Homebrew-first policy](./homebrew-policy.md)
+- [Monthly maintenance](./monthly-maintenance.md)
 - [Manual installs](./manual-installs.md)
 - Run `~/.local/bin/brew-check` after installing apps or developer tools.
 
