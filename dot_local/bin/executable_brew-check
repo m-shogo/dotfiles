@@ -28,7 +28,13 @@ else
   printf '{"casks":[]}' > "$tmpdir/casks.json"
 fi
 
-python3 - "$tmpdir/casks.json" "$tmpdir/apps.txt" <<'PY'
+if command -v mas >/dev/null 2>&1; then
+  mas list --json > "$tmpdir/app-store.jsonl"
+else
+  : > "$tmpdir/app-store.jsonl"
+fi
+
+python3 - "$tmpdir/casks.json" "$tmpdir/apps.txt" "$tmpdir/app-store.jsonl" <<'PY'
 import json
 import pathlib
 import plistlib
@@ -36,6 +42,12 @@ import sys
 
 casks_json = pathlib.Path(sys.argv[1])
 apps_txt = pathlib.Path(sys.argv[2])
+app_store_jsonl = pathlib.Path(sys.argv[3])
+app_store_bundle_ids = {
+    json.loads(line)["bundleID"]
+    for line in app_store_jsonl.read_text().splitlines()
+    if line.strip()
+}
 
 ignored_bundle_ids = {
     "com.apple.garageband10",
@@ -88,7 +100,7 @@ for line in apps_txt.read_text().splitlines():
         except Exception:
             bundle_id = None
 
-    if bundle_id in ignored_bundle_ids:
+    if bundle_id in ignored_bundle_ids or bundle_id in app_store_bundle_ids:
         continue
 
     unmanaged.append((app_name, str(path), bundle_id or "unknown"))
@@ -99,7 +111,7 @@ if unmanaged:
         print(f"- {app_name} ({bundle_id}) -> {path}")
     sys.exit(1)
 
-print("OK: /Applications apps are Homebrew-managed or explicitly ignored.")
+print("OK: /Applications apps are managed by Homebrew or the App Store, or explicitly ignored.")
 PY
 
 printf 'OK: Brewfile entries are installed.\n'
