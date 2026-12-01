@@ -4,13 +4,13 @@
 
 - Node.js and pnpm are managed by mise. The defaults in `~/.config/mise/config.toml` are Node.js 24.23.0 and pnpm 11.29.0; npm comes with Node. A project's mise configuration, Node version file, or `packageManager` can select another version.
 - The older project versions verified against repository metadata are Node.js 22.23.1 and pnpm 11.1.2 / 10.26.2. These are available side by side and should only be used where requested by the project.
-- Homebrew supplies PHP 8.6, Composer, Python 3.15, and the optional compatibility formula `php@8.5`. Use the alternate PHP on a per-project basis with `PATH="$(brew --prefix php@8.5)/bin:$PATH" composer …`. Use a Python virtual environment or the project's declared runtime for Python dependencies.
-- WordPress repositories using Docker Compose define their own database and service versions. Review `docker compose config --services` inside the repo before starting services.
+- Homebrew supplies PHP 8.6, Composer, Python 3.15, and the optional compatibility formula `php@8.5`. Use the alternate PHP on a per-project basis with `PATH="$(brew --prefix php@8.5)/bin:$PATH" composer …`. Python 3.12 is also available in mise for repositories whose CI declares it. Run `mise exec python@3.12 -- python -m venv .venv` in those projects and install their requirements in that virtual environment.
+- WordPress repositories using Docker Compose define their own PHP, database and service versions, including WordPress images based on PHP 8.3. Review `docker compose config --services` inside the repo before starting services.
 
 ```bash
 mise install
 # Only when restoring the older project tool versions:
-mise install node@22.23.1 pnpm@11.1.2 pnpm@10.26.2
+mise install node@22.23.1 pnpm@11.1.2 pnpm@10.26.2 python@3.12
 ```
 
 ## May 2026 stack snapshot

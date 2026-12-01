@@ -82,7 +82,7 @@ These files give Codex and Claude Code the shared work discipline. Individual re
 
 ```bash
 brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
-mise install
+(cd "$HOME" && mise install)
 ```
 
 If an installed app matches the cask, use `brew install --cask --adopt <cask>` to register it. Some casks need administrator authentication in Terminal. If Bundle reports failures, use `brew bundle check --verbose --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile` to see what is pending.
