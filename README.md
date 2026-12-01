@@ -66,6 +66,7 @@ AI/shared/prompts/.keep
 AI/shared/references/.keep
 AI/shared/setups/macbook-m5pro/2026-05-19-worklog.md
 AI/shared/setups/macbook-m5pro/Brewfile
+AI/shared/setups/macbook-m5pro/Brewfile.appstore
 AI/shared/setups/macbook-m5pro/directory-structure.md
 AI/shared/setups/macbook-m5pro/homebrew-policy.md
 AI/shared/setups/macbook-m5pro/manual-installs.md
@@ -84,6 +85,7 @@ Developer/README.md
 Developer/personal/README.md
 Developer/personal/_sandbox/README.md
 dot_codex/AGENTS.md
+dot_config/mise/config.toml
 dot_local/bin/executable_brew-check
 dot_local/bin/executable_brew-install
 dot_local/bin/executable_lessons-review

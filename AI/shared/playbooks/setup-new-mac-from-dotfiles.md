@@ -82,9 +82,12 @@ These files give Codex and Claude Code the shared work discipline. Individual re
 
 ```bash
 brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+mise install
 ```
 
 If an installed app matches the cask, use `brew install --cask --adopt <cask>` to register it. Some casks need administrator authentication in Terminal. If Bundle reports failures, use `brew bundle check --verbose --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile` to see what is pending.
+
+For previously used Mac App Store apps, use [the App Store list](../setups/macbook-m5pro/manual-installs.md) after signing in with the Apple Account that acquired them.
 
 When adding apps or developer tools later, check Homebrew first, update this Brewfile when appropriate, and run `~/.local/bin/brew-check`.
 
