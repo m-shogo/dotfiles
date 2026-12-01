@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: repo-clone [--dry-run] [--personal | --work COMPANY] GITHUB_URL\n' >&2
+  printf 'Usage: repo-clone [--dry-run] [--personal | --work COMPANY] GITHUB_URL_OR_OWNER/REPO\n' >&2
   exit 2
 }
 
@@ -24,6 +24,9 @@ done
 [[ $# -eq 1 ]] || usage
 
 remote="$1"
+if [[ "$remote" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]]; then
+  remote="https://github.com/$remote"
+fi
 pattern='^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/?$'
 if [[ ! "$remote" =~ $pattern ]]; then
   printf 'Use a github.com repository URL.\n' >&2
