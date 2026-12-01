@@ -19,7 +19,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install verification tools
-        run: brew install chezmoi gitleaks
+        run: brew install chezmoi gitleaks shellcheck actionlint
+      - name: Lint operating scripts and GitHub workflows
+        run: |
+          shellcheck dot_local/bin/executable_{brew-check,brew-install,repo-clone} \
+            AI/shared/ai-instructions/executable_sync-ai-instructions.sh \
+            scripts/update-readme-managed-files.sh
+          actionlint .github/workflows/*.yml AI/shared/templates/js-ts-repo/dot_github/workflows/*.yml
       - name: Scan Git history with redaction
         run: gitleaks git . --redact --no-banner
       - name: Verify safe restore and shell configuration

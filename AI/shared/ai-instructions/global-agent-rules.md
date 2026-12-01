@@ -11,7 +11,7 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 - Put real Git repositories under `~/Developer`.
 - Put personal repositories under `~/Developer/personal`.
 - Put work repositories under `~/Developer/work/<company>`; Codia uses `~/Developer/work/codia`.
-- For GitHub clones, use `~/.local/bin/repo-clone`. Use `--dry-run` to preview placement and specify the area if the owner is unknown. Check the repository remote and author identity before the first write.
+- For GitHub clones, use `~/.local/bin/repo-clone`. Use `--dry-run` to preview placement and specify the area if the owner is unknown. Check the repository remote and author identity before the first write. Before pushing a repository under `~/Developer`, use `~/.local/bin/repo-check` to verify the active Git profile and origin.
 - Put AI notes, setup docs, prompts, and generated outputs under `~/AI`.
 - Do not create source repositories under `~/Documents`.
 - Before creating, cloning, initializing, or editing a repository, verify that the current path matches these placement rules.

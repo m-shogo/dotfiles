@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      workflow-updates:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directories:
+      - /AI/shared/templates/js-ts-repo/browser-example
+      - /scripts/fixtures/js-ts-template
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

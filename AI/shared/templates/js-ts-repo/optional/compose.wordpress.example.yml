@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DEV_DB_PASSWORD:?set DEV_DB_PASSWORD for local development}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  wordpress:
+    image: wordpress:php8.3
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_PASSWORD: ${DEV_DB_PASSWORD:?set DEV_DB_PASSWORD for local development}
+    ports:
+      - "127.0.0.1:${DEV_WEB_PORT:-8080}:80"
+    volumes:
+      - wordpress:/var/www/html
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["tools"]
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:${DEV_DB_UI_PORT:-8081}:80"
+volumes:
+  database:
+  wordpress:

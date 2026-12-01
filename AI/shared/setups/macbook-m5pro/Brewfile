@@ -46,3 +46,7 @@ cask "sourcetree"
 cask "stats"
 cask "steam"
 cask "visual-studio-code"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"

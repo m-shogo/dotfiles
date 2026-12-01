@@ -5,6 +5,11 @@ fi
 typeset -U path
 path=("$HOME/.local/bin" "${path[@]}")
 
+# GUI editors and non-interactive login shells need shims before any prompt hook runs.
+if [[ -x /opt/homebrew/bin/mise ]]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh --shims)"
+fi
+
 # Docker Desktop also supports installing its CLI tools in the user directory.
 if [[ -d "$HOME/.docker/bin" ]]; then
   path+=("$HOME/.docker/bin")

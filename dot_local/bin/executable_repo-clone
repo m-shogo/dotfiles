@@ -68,13 +68,27 @@ fi
 
 # Fetch from a Git directory in the selected area so Git's includeIf is already active.
 staging="$(mktemp -d "$parent/.repo-clone.XXXXXXXX")"
-trap 'rm -rf -- "$staging"' EXIT
+lock=
+cleanup() {
+  if [[ -n "$lock" ]]; then
+    rmdir "$lock"
+  fi
+  rm -rf -- "$staging"
+}
+trap cleanup EXIT
 git init -q -- "$staging"
 git -C "$staging" remote add origin "$remote"
 git -C "$staging" fetch origin
 git -C "$staging" remote set-head origin --auto
 branch="$(git -C "$staging" symbolic-ref --short refs/remotes/origin/HEAD)"
 git -C "$staging" checkout --track "$branch"
+
+lock_path="$parent/.repo-clone-lock-$repo"
+if ! mkdir "$lock_path" 2>/dev/null; then
+  printf 'Another clone is preparing this destination: %s\n' "$destination" >&2
+  exit 1
+fi
+lock="$lock_path"
 if [[ -e "$destination" || -L "$destination" ]]; then
   printf 'Destination already exists: %s\n' "$destination" >&2
   exit 1

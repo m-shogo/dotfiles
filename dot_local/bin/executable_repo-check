@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Check effective Git identity and push destination without contacting the remote."""
+
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def git(*args):
+    result = subprocess.run(
+        ["git", "-C", location, *args], text=True, capture_output=True
+    )
+    if result.returncode:
+        raise SystemExit(f"Git could not verify: {' '.join(args)}")
+    return result.stdout.strip()
+
+
+if len(sys.argv) > 2:
+    raise SystemExit("Usage: repo-check [repository-path]")
+location = sys.argv[1] if len(sys.argv) == 2 else "."
+root = Path(git("rev-parse", "--show-toplevel")).resolve()
+home = Path.home().resolve()
+try:
+    area = root.relative_to(home / "Developer").parts
+except ValueError:
+    raise SystemExit("Repository is outside ~/Developer.") from None
+
+if len(area) >= 2 and area[0] == "personal":
+    profile = "personal"
+elif len(area) >= 3 and area[0] == "work":
+    profile = area[1]
+else:
+    raise SystemExit("Repository has no configured personal or company area.")
+
+profile_file = home / ".config/git" / f"{profile}.inc"
+expected_name = git("config", "--file", str(profile_file), "--get", "user.name")
+expected_email = git("config", "--file", str(profile_file), "--get", "user.email")
+for kind in ("AUTHOR", "COMMITTER"):
+    identity = git("var", f"GIT_{kind}_IDENT")
+    if identity.rsplit(" ", 2)[0] != f"{expected_name} <{expected_email}>":
+        raise SystemExit(f"{kind.capitalize()} does not match the {profile} profile.")
+
+urls = git("remote", "get-url", "--push", "--all", "origin").splitlines()
+if len(urls) != 1:
+    raise SystemExit("Expected exactly one origin push URL.")
+remote = urls[0]
+match = re.fullmatch(
+    r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+    r"([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/?", remote
+)
+if profile == "personal":
+    if not match or match[1].lower() != "m-shogo":
+        raise SystemExit("Personal origin must point to a repository owned by m-shogo.")
+elif profile == "codia":
+    if not match or match[1].lower() != "codia-corp" or not remote.startswith("https://"):
+        raise SystemExit("Codia origin must use the CODIA-Corp HTTPS remote.")
+else:
+    prefix = git("config", "--file", str(profile_file), "--get", "repoCheck.remotePrefix")
+    if not prefix.endswith(("/", ":")) or not remote.startswith(prefix):
+        raise SystemExit(f"Origin does not match the {profile} profile's remote prefix.")
+
+# A GitHub origin contains no credential; for other hosts the local profile is private.
+print(f"Repository: {root}")
+print(f"Git profile: {profile}")
+print(f"Commit identity: {expected_name} <{expected_email}>")
+if match:
+    print(f"Origin push destination: github.com/{match[1]}/{match[2]}")
+else:
+    print("Origin push destination matches the company profile.")

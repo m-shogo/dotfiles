@@ -26,6 +26,7 @@ Expected repository:
 
 ```bash
 git status --short
+repo-check
 ```
 
 Confirm there are no unexpected files.
@@ -77,3 +78,7 @@ git push
 - FTP/FFFTP exports
 - client data
 - Codex or Claude auth/session files
+
+## GitHub 側の保護
+
+`m-shogo/dotfiles` では GitHub の secret scanning、push protection、Dependabot アラートとセキュリティ更新を有効にします。既定ブランチは削除と非 fast-forward 更新を制限し、検証後の通常 push を月次メンテナンスに使います。Actions とサンプルの依存更新は Dependabot の PR で確認します。
