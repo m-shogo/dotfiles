@@ -78,12 +78,12 @@ AI/shared/templates/js-ts-repo/pnpm-workspace.yaml
 Developer/README.md
 Developer/personal/README.md
 Developer/personal/_sandbox/README.md
-dot_claude/CLAUDE.md
 dot_codex/AGENTS.md
 dot_local/bin/executable_brew-check
 dot_local/bin/executable_lessons-review
 dot_zprofile
 dot_zshrc
+private_dot_claude/CLAUDE.md
 private_dot_npmrc
 ```
 <!-- managed-files:end -->
@@ -179,7 +179,7 @@ chezmoi apply
 chezmoi diff
 chezmoi cd
 ./scripts/update-readme-managed-files.sh
-gitleaks detect --source . --redact --no-git --no-banner
+gitleaks dir . --redact --no-banner
 ```
 
 差分とsecret scanを確認してからcommit/pushします。
@@ -226,7 +226,7 @@ chezmoiの管理repoへ移動します。このMacでは実体はここです。
 
 ```bash
 ./scripts/update-readme-managed-files.sh
-gitleaks detect --source . --redact --no-git --no-banner
+gitleaks dir . --redact --no-banner
 ```
 
 `update-readme-managed-files.sh` は、dotfiles repo内の管理対象ファイル一覧をREADMEへ反映します。追加・削除・移動があったらcommit前に実行します。

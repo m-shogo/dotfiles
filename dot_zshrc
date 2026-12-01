@@ -1,7 +1,15 @@
-eval "$(/opt/homebrew/bin/mise activate zsh)"
-eval "$(/opt/homebrew/bin/zoxide init zsh)"
-eval "$(/opt/homebrew/bin/direnv hook zsh)"
-eval "$(/opt/homebrew/bin/atuin init zsh)"
+if [[ -x /opt/homebrew/bin/mise ]]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh)"
+fi
+if [[ -x /opt/homebrew/bin/zoxide ]]; then
+  eval "$(/opt/homebrew/bin/zoxide init zsh)"
+fi
+if [[ -x /opt/homebrew/bin/direnv ]]; then
+  eval "$(/opt/homebrew/bin/direnv hook zsh)"
+fi
+if [[ -x /opt/homebrew/bin/atuin ]]; then
+  eval "$(/opt/homebrew/bin/atuin init zsh)"
+fi
 
 # Homebrew-first install helpers
 brew-install-note() {

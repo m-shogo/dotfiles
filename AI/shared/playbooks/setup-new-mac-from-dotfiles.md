@@ -30,7 +30,7 @@ Then enable Homebrew in the shell if the installer asks you to.
 brew install chezmoi gitleaks
 ```
 
-## 3. Confirm GitHub SSH access
+## 3. Choose how to access GitHub
 
 ```bash
 ssh -T git@github.com
@@ -42,12 +42,14 @@ Expected:
 Hi m-shogo! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-If SSH is not ready, add the new Mac's public key to GitHub first.
+For a public repository, HTTPS also works without signing in. For a private repository using SSH, register the new Mac’s public key first.
 
 ## 4. Initialize dotfiles
 
 ```bash
 chezmoi init git@github.com:m-shogo/dotfiles.git
+# If the repository is public and SSH is not configured:
+# chezmoi init https://github.com/m-shogo/dotfiles.git
 ```
 
 ## 5. Review before applying
@@ -82,8 +84,10 @@ These files give Codex and Claude Code the shared work discipline. Individual re
 ## 8. Install Homebrew packages from Brewfile
 
 ```bash
-brew bundle --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
 ```
+
+If an installed app matches the cask, use `brew install --cask --adopt <cask>` to register it. Some casks need administrator authentication in Terminal. If Bundle reports failures, use `brew bundle check --verbose --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile` to see what is pending.
 
 When adding apps or developer tools later, check Homebrew first, update this Brewfile when appropriate, and run `~/.local/bin/brew-check`.
 
@@ -120,3 +124,10 @@ This keeps global rules short while still letting the setup improve over time.
 - Do not restore SSH private keys from dotfiles.
 - Create new SSH keys per machine or migrate them manually through a secure method.
 - Do not add Codex/Claude auth files or session logs to dotfiles.
+
+## Maintenance and recovery
+
+- Keep chezmoi as the source for home-directory configuration and the Brewfile as the list of explicitly required packages. Homebrew resolves current package versions and dependencies when restoring the list. Keep project runtime versions in each project's tool configuration and dependencies in its lockfile.
+- Review incoming Git changes and `chezmoi diff` before applying them. Run package upgrades separately from configuration restores so each change can be checked on its own.
+- For a cask rename or retirement, verify the replacement in Homebrew. Adopt the existing app if it matches the replacement cask, check that the replacement works, and review the old app separately before removing it. Use `brew bundle cleanup` without `--force` to preview removals when needed.
+- After changing this playbook or the source layout, test the chezmoi restore against an empty temporary destination and confirm a second apply has no pending changes. Keep authentication and user data in their own backup or recovery workflows.

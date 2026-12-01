@@ -75,7 +75,7 @@
 ## Rebuild command
 
 ```bash
-brew bundle --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
 ```
 
 ## Dotfiles
@@ -98,5 +98,5 @@ chezmoi apply
 Run secret scan before commits:
 
 ```bash
-gitleaks detect --source ~/.local/share/chezmoi --redact --no-git --no-banner
+gitleaks dir ~/.local/share/chezmoi --redact --no-banner
 ```
