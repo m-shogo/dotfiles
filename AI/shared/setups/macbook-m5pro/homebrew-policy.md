@@ -25,11 +25,11 @@ brew info --cask APP_NAME
 2. Prefer one of these:
 
 ```bash
-brew install FORMULA
-brew install --cask CASK
+~/.local/bin/brew-install --formula FORMULA
+~/.local/bin/brew-install --cask CASK
 ```
 
-3. After installing, update:
+3. The command records the package in the managed Brewfile and runs `brew-check`. Update the setup summary when the change affects the restore procedure:
 
 ```text
 ~/AI/shared/setups/macbook-m5pro/Brewfile

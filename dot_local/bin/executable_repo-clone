@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  printf 'Usage: repo-clone [--dry-run] [--personal | --work COMPANY] GITHUB_URL\n' >&2
+  exit 2
+}
+
+dry_run=false
+area=
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) dry_run=true; shift ;;
+    --personal) [[ -z "$area" ]] || usage; area=personal; shift ;;
+    --work)
+      [[ -z "$area" && $# -ge 2 && "$2" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || usage
+      area="work/$2"
+      shift 2
+      ;;
+    --*) usage ;;
+    *) break ;;
+  esac
+done
+[[ $# -eq 1 ]] || usage
+
+remote="$1"
+pattern='^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/?$'
+if [[ ! "$remote" =~ $pattern ]]; then
+  printf 'Use a github.com repository URL.\n' >&2
+  exit 2
+fi
+owner="$(printf '%s' "${BASH_REMATCH[2]}" | tr '[:upper:]' '[:lower:]')"
+repo="${BASH_REMATCH[3]%.git}"
+[[ -n "$repo" && "$repo" != . && "$repo" != .. ]] || usage
+case "$owner" in
+  m-shogo) known_area=personal ;;
+  codia-corp) known_area=work/codia; remote="https://github.com/CODIA-Corp/$repo.git" ;;
+  *) known_area= ;;
+esac
+if [[ -n "$known_area" && -n "$area" && "$area" != "$known_area" ]]; then
+  printf 'This owner belongs under %s.\n' "$known_area" >&2
+  exit 2
+fi
+area="${known_area:-$area}"
+if [[ -z "$area" ]]; then
+  printf 'Unknown owner. Specify --personal or --work COMPANY.\n' >&2
+  exit 2
+fi
+destination="$HOME/Developer/$area/$repo"
+if "$dry_run"; then
+  printf '%s\n' "$destination"
+  exit
+fi
+if [[ -e "$destination" || -L "$destination" ]]; then
+  printf 'Destination already exists: %s\n' "$destination" >&2
+  exit 1
+fi
+parent="${destination%/*}"
+mkdir -p "$parent"
+physical_home="$(cd "$HOME" && pwd -P)"
+if [[ "$(cd "$parent" && pwd -P)" != "$physical_home/Developer/$area" ]]; then
+  printf 'Destination parent resolves to another path: %s\n' "$parent" >&2
+  exit 1
+fi
+
+# Fetch from a Git directory in the selected area so Git's includeIf is already active.
+staging="$(mktemp -d "$parent/.repo-clone.XXXXXXXX")"
+trap 'rm -rf -- "$staging"' EXIT
+git init -q -- "$staging"
+git -C "$staging" remote add origin "$remote"
+git -C "$staging" fetch origin
+git -C "$staging" remote set-head origin --auto
+branch="$(git -C "$staging" symbolic-ref --short refs/remotes/origin/HEAD)"
+git -C "$staging" checkout --track "$branch"
+if [[ -e "$destination" || -L "$destination" ]]; then
+  printf 'Destination already exists: %s\n' "$destination" >&2
+  exit 1
+fi
+mv -- "$staging" "$destination"

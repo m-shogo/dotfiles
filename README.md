@@ -80,7 +80,9 @@ Developer/personal/README.md
 Developer/personal/_sandbox/README.md
 dot_codex/AGENTS.md
 dot_local/bin/executable_brew-check
+dot_local/bin/executable_brew-install
 dot_local/bin/executable_lessons-review
+dot_local/bin/executable_repo-clone
 dot_zprofile
 dot_zshrc
 private_dot_claude/CLAUDE.md

@@ -10,7 +10,8 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 
 - Put real Git repositories under `~/Developer`.
 - Put personal repositories under `~/Developer/personal`.
-- Put Codia work repositories under `~/Developer/work/codia`.
+- Put work repositories under `~/Developer/work/<company>`; Codia uses `~/Developer/work/codia`.
+- For GitHub clones, use `~/.local/bin/repo-clone`. Use `--dry-run` to preview placement and specify the area if the owner is unknown. Check the repository remote and author identity before the first write.
 - Put AI notes, setup docs, prompts, and generated outputs under `~/AI`.
 - Do not create source repositories under `~/Documents`.
 - Before creating, cloning, initializing, or editing a repository, verify that the current path matches these placement rules.
@@ -32,7 +33,7 @@ These rules apply to AI coding agents working on this Mac. Keep them short, dura
 ## Install Policy
 
 - Check Homebrew before installing apps or developer tools.
-- Prefer `brew install` or `brew install --cask` when available.
+- For persistent Homebrew installs, use `~/.local/bin/brew-install --cask <name>` or `--formula <name>`. It installs the package, records it in the managed Brewfile, and runs the setup check.
 - After installing tools, update the Brewfile when appropriate and run `~/.local/bin/brew-check`.
 - When adding, deleting, or moving dotfiles-managed files, update the dotfiles README with `./scripts/update-readme-managed-files.sh` before commit.
 - If a manual install is unavoidable, document it in the Mac setup notes.

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 2 || ! "$2" =~ ^[[:alnum:]][[:alnum:]@+._/-]*$ ]]; then
+  printf 'Usage: brew-install --cask PACKAGE | --formula PACKAGE\n' >&2
+  exit 2
+fi
+case "$1" in
+  --cask|--formula) ;;
+  *) exit 2 ;;
+esac
+target="$HOME/AI/shared/setups/macbook-m5pro/Brewfile"
+source="$(chezmoi source-path "$target")"
+if [[ ! -f "$source" ]] || ! cmp -s "$source" "$target"; then
+  printf 'Brewfile source and applied copy must match before adding packages.\n' >&2
+  exit 1
+fi
+entries="$(brew bundle list --file "$source" "$1")"
+if printf '%s\n' "$entries" | grep -Fqx -- "$2"; then
+  if ! brew list --versions "$1" "$2" >/dev/null; then
+    brew install "$1" "$2"
+  fi
+else
+  brew bundle add --install --file "$source" "$1" "$2"
+fi
+chezmoi apply "$target"
+"$HOME/.local/bin/brew-check"
