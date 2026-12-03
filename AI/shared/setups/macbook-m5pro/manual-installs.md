@@ -20,3 +20,9 @@ The optional list is separate from the main Brewfile so the main setup can finis
 - Install Steam and CapCut from the main Brewfile. Aseprite is restored from the Steam library of the account that owns it. Its Steam app ID is `431730`.
 - DaVinci Resolve is the free Mac App Store edition. Use Get in the App Store if it has not been acquired before.
 - Final Cut Pro is a separate paid App Store app. If it is already owned, use the account's purchase history to reinstall it.
+
+## Sill
+
+Sill for Mac is restored from the [official download](https://getsill.app/) when it is unavailable in Homebrew. Install the notarized app into `/Applications`, then verify it with `spctl --assess --type execute /Applications/Sill.app`. Install the [iPhone or iPad app](https://apps.apple.com/jp/app/sill-mac-streaming/id6816359860) on the device you want to pair.
+
+Open Sill on the Mac when needed and follow its local pairing prompts. Screen recording and control permissions are handled in macOS during setup. Pairing data and permission state stay on each device.

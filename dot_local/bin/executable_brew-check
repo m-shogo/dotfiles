@@ -57,6 +57,7 @@ ignored_bundle_ids = {
     "com.apple.Pages",
     "com.apple.dt.Xcode",
     "com.todesktop.241012ess7yxs0e",
+    "me.saffer.sill.mac",  # Official notarized Sill download; see manual-installs.md.
 }
 
 ignored_names = {

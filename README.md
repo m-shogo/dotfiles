@@ -202,6 +202,11 @@ chezmoi apply
 ~/.local/bin/brew-check
 ```
 
+## Mac の便利ツール
+
+- Finder は「表示 → パスバーを表示」にすると、ウィンドウ下部のフォルダを右クリックしてパスをコピーできます。
+- Homebrew で復元するアプリは [Brewfile](AI/shared/setups/macbook-m5pro/Brewfile) で管理します。Sill のような公式サイトから導入するアプリは [手動インストール一覧](AI/shared/setups/macbook-m5pro/manual-installs.md) に残します。
+
 ## Node.js と pnpm
 
 Node.js と pnpm は mise に統一します。Homebrew で mise を導入し、開発用の Node.js は mise で追加します。通常は管理対象の `~/.config/mise/config.toml` にある Node 24 と pnpm 11 が選ばれ、プロジェクトのバージョン指定があればそちらを優先します。
