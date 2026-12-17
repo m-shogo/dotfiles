@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+if [ "$(uname -s)" != Darwin ]; then
+    printf '%s\n' 'このコマンドは macOS 専用です。' >&2
+    exit 1
+fi
+
+setup_dir="$HOME/AI/shared/setups/macbook-m5pro"
+app_path="$HOME/Applications/フォルダのパスをコピー.app"
+
+mkdir -p "$HOME/Applications"
+osacompile -o "$app_path" "$setup_dir/copy-finder-path.applescript"
+
+if [ "$(defaults read com.apple.dock autohide 2>/dev/null || true)" != 1 ]; then
+    defaults write com.apple.dock autohide -bool true
+    killall Dock || true
+fi
+if [ "$(defaults read com.apple.finder ShowPathbar 2>/dev/null || true)" != 1 ]; then
+    defaults write com.apple.finder ShowPathbar -bool true
+    printf '%s\n' 'Finder のパスバーは次回の Finder 起動時に反映されます。'
+fi
+
+printf '%s\n' "$app_path"

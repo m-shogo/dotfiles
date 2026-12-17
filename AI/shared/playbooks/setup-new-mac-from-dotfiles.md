@@ -95,7 +95,13 @@ When adding apps or developer tools later, check Homebrew first, update this Bre
 
 Use [the Git recovery playbook](setup-git-accounts.md) to restore the personal profile and a profile for each approved company. Verify both the author and remote access from the correct folder. Confirm the default GitHub CLI account has been switched back to the personal account.
 
-Enable Finder’s path bar using View → Show Path Bar, or run `defaults write com.apple.finder ShowPathbar -bool true` and relaunch Finder when convenient. Right-click a folder in the path bar and choose Copy as Pathname.
+Restore Dock auto-hide and install the Finder toolbar app:
+
+```bash
+~/.local/bin/restore-mac-preferences
+```
+
+In Finder, open `~/Applications` and hold Command while dragging `フォルダのパスをコピー.app` to the Finder toolbar. Click it to copy the current folder's absolute path, and allow it to control Finder if macOS prompts. The Finder path bar is enabled on the next Finder launch if its setting changed.
 
 If needed, restore the macOS screenshot destination via Screenshot → Options → Other Location and select `~/Downloads/_screenshots`.
 

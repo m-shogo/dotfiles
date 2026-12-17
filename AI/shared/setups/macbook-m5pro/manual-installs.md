@@ -10,6 +10,14 @@ brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfil
 
 The optional list is separate from the main Brewfile so the main setup can finish before the App Store sign-in. If an app has not been acquired by this Apple Account, open its App Store page and use Get. Xcode may ask for first-launch setup. Command Line Tools can remain the selected developer directory for terminal development.
 
+## Homebrew
+
+Restore Sourcetree, Visual Studio Code, Cursor, Steam, CapCut, and the other packages in [Brewfile](./Brewfile):
+
+```bash
+brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+```
+
 ## Other apps from the old Mac
 
 - Comfy Desktop is now available as the `comfy` cask and is included in the main Brewfile. Models, workflows, and app data have their own recovery.

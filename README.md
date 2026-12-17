@@ -66,6 +66,7 @@ AI/shared/references/.keep
 AI/shared/setups/macbook-m5pro/2026-05-19-worklog.md
 AI/shared/setups/macbook-m5pro/Brewfile
 AI/shared/setups/macbook-m5pro/Brewfile.appstore
+AI/shared/setups/macbook-m5pro/copy-finder-path.applescript
 AI/shared/setups/macbook-m5pro/directory-structure.md
 AI/shared/setups/macbook-m5pro/homebrew-policy.md
 AI/shared/setups/macbook-m5pro/manual-installs.md
@@ -109,6 +110,7 @@ dot_local/bin/executable_brew-install
 dot_local/bin/executable_lessons-review
 dot_local/bin/executable_repo-check
 dot_local/bin/executable_repo-clone
+dot_local/bin/executable_restore-mac-preferences
 dot_zprofile
 dot_zshrc
 private_dot_claude/CLAUDE.md.tmpl
@@ -199,13 +201,16 @@ chezmoi apply
 
 ```bash
 ~/AI/shared/ai-instructions/sync-ai-instructions.sh
+brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
+~/.local/bin/restore-mac-preferences
 ~/.local/bin/brew-check
 ```
 
-## Mac の便利ツール
+## Mac の設定とアプリの復元
 
-- Finder は「表示 → パスバーを表示」にすると、ウィンドウ下部のフォルダを右クリックしてパスをコピーできます。
-- Homebrew で復元するアプリは [Brewfile](AI/shared/setups/macbook-m5pro/Brewfile) で管理します。Sill のような公式サイトから導入するアプリは [手動インストール一覧](AI/shared/setups/macbook-m5pro/manual-installs.md) に残します。
+- `restore-mac-preferences` で Dock の自動非表示と Finder のパスバーを設定し、`~/Applications` に「フォルダのパスをコピー」を作成します。
+- Finder のツールバーへアプリを **⌘ を押しながらドラッグ**します。以降はボタンをクリックすると、表示中のフォルダの絶対パスをコピーできます。初回に確認が出たら Finder の操作を許可します。ファイルのパスは Finder で選択し、`⌥⌘C` でコピーできます。
+- Sourcetree、VS Code、Cursor、Steam、CapCut などは [Brewfile](AI/shared/setups/macbook-m5pro/Brewfile) から復元します。[App Store 用の一覧](AI/shared/setups/macbook-m5pro/Brewfile.appstore)と、Aseprite や Sill を含む[手動インストール手順](AI/shared/setups/macbook-m5pro/manual-installs.md)も用意しています。
 
 ## Node.js と pnpm
 
