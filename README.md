@@ -22,6 +22,8 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 
 ## 主要ドキュメント
 
+- [Codex・Claude Code の共通ルール](AI/shared/ai-instructions/global-agent-rules.md)と[作業手順](AI/shared/playbooks/ai-agent-workflow.md)
+
 - [dotfiles push前チェックリスト](AI/shared/checklists/dotfiles-before-push.md)
 - [commit安全確認チェックリスト](AI/shared/checklists/safe-to-commit.md)
 - [新しいMac復元playbook](AI/shared/playbooks/setup-new-mac-from-dotfiles.md)
@@ -56,6 +58,7 @@ AI/shared/learning/README.md
 AI/shared/learning/decisions.md
 AI/shared/learning/lessons-learned.md
 AI/shared/playbooks/README.md
+AI/shared/playbooks/ai-agent-workflow.md
 AI/shared/playbooks/setup-git-accounts.md
 AI/shared/playbooks/setup-js-ts-project.md
 AI/shared/playbooks/setup-new-mac-from-dotfiles.md
