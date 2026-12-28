@@ -4,6 +4,7 @@
 
 ## Files
 
+- [AI 並列実行時の Mac 負荷点検](check-mac-agent-load.md)
 - [Codex・Claude Code の作業手順](ai-agent-workflow.md)
 
 - `when-to-create-files.md`: ファイルやディレクトリを作る前の判断手順。

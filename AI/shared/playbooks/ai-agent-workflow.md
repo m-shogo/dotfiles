@@ -18,6 +18,8 @@
 
 ## Mac 共通の補足
 
+並列作業中に Mac が重くなった場合は、[読み取りだけの負荷点検](check-mac-agent-load.md)を参照します。
+
 ## Workspace
 
 - Put real Git repositories under `~/Developer`.

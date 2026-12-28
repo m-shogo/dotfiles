@@ -22,6 +22,7 @@ macOS・Windows・WSL・AI開発ツール用の個人dotfilesと環境セット�
 
 ## 主要ドキュメント
 
+- [AI 並列実行時の Mac 負荷点検](AI/shared/playbooks/check-mac-agent-load.md)
 - [Codex・Claude Code の共通ルール](AI/shared/ai-instructions/global-agent-rules.md)と[作業手順](AI/shared/playbooks/ai-agent-workflow.md)
 
 - [dotfiles push前チェックリスト](AI/shared/checklists/dotfiles-before-push.md)
@@ -59,6 +60,7 @@ AI/shared/learning/decisions.md
 AI/shared/learning/lessons-learned.md
 AI/shared/playbooks/README.md
 AI/shared/playbooks/ai-agent-workflow.md
+AI/shared/playbooks/check-mac-agent-load.md
 AI/shared/playbooks/setup-git-accounts.md
 AI/shared/playbooks/setup-js-ts-project.md
 AI/shared/playbooks/setup-new-mac-from-dotfiles.md
