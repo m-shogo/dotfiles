@@ -215,7 +215,7 @@ brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfil
 
 - `restore-mac-preferences` で Dock の自動非表示と Finder のパスバーを設定し、`~/Applications` に「フォルダのパスをコピー」を作成します。
 - Finder のツールバーへアプリを **⌘ を押しながらドラッグ**します。以降はボタンをクリックすると、表示中のフォルダの絶対パスをコピーできます。初回に確認が出たら Finder の操作を許可します。ファイルのパスは Finder で選択し、`⌥⌘C` でコピーできます。
-- Sourcetree、VS Code、Cursor、Steam、CapCut などは [Brewfile](AI/shared/setups/macbook-m5pro/Brewfile) から復元します。[App Store 用の一覧](AI/shared/setups/macbook-m5pro/Brewfile.appstore)と、Aseprite や Sill を含む[手動インストール手順](AI/shared/setups/macbook-m5pro/manual-installs.md)も用意しています。
+- Sourcetree、VS Code、Grok Build（旧 Cursor）、Steam、CapCut などは [Brewfile](AI/shared/setups/macbook-m5pro/Brewfile) から復元します。[App Store 用の一覧](AI/shared/setups/macbook-m5pro/Brewfile.appstore)と、Aseprite や Sill を含む[手動インストール手順](AI/shared/setups/macbook-m5pro/manual-installs.md)も用意しています。
 
 ## Node.js と pnpm
 

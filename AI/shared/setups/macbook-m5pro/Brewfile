@@ -34,7 +34,7 @@ cask "claude-code"
 cask "codex"
 cask "chatgpt"
 cask "comfy"
-cask "cursor"
+cask "grok-build-app" # Formerly cursor
 cask "figma"
 cask "firefox"
 cask "google-chrome"

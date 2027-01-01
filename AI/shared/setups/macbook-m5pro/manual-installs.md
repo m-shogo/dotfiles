@@ -12,11 +12,13 @@ The optional list is separate from the main Brewfile so the main setup can finis
 
 ## Homebrew
 
-Restore Sourcetree, Visual Studio Code, Cursor, Steam, CapCut, and the other packages in [Brewfile](./Brewfile):
+Restore Sourcetree, Visual Studio Code, Grok Build (formerly Cursor), Steam, CapCut, and the other packages in [Brewfile](./Brewfile):
 
 ```bash
 brew bundle install --no-upgrade --file ~/AI/shared/setups/macbook-m5pro/Brewfile
 ```
+
+Homebrew lists `cursor` as a former token for [`grok-build-app`](https://formulae.brew.sh/cask/grok-build-app). A fresh install creates `Grok Build.app` and provides both the `cursor` and `grok-build` commands. For an existing `Cursor.app`, check the app and sign-in status before replacing the installation.
 
 ## Other apps from the old Mac
 
