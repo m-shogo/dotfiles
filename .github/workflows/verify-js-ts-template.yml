@@ -28,7 +28,7 @@ jobs:
           mkdir template-check
           cp AI/shared/templates/js-ts-repo/{mise.toml,pnpm-workspace.yaml} template-check/
           cp scripts/fixtures/js-ts-template/* template-check/
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
           working_directory: template-check
           cache: false
@@ -50,7 +50,7 @@ jobs:
           mkdir browser-check
           cp AI/shared/templates/js-ts-repo/mise.toml browser-check/
           cp AI/shared/templates/js-ts-repo/browser-example/* browser-check/
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
           working_directory: browser-check
           cache: false
